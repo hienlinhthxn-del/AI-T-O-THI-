@@ -1,0 +1,6 @@
+{
+  "name": "AI TẠO ĐỀ KIỂM TRA THÔNG MINH",
+  "description": "Tạo đề nhanh chóng – Chính xác – Cá nhân hóa việc luyện tập cho học sinh tiểu học: đọc PDF, tái tạo đề gốc, sinh nhiều mã đề mới, xuất Word (.docx) và tạo link luyện tập cho phụ huynh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

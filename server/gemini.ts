@@ -1,0 +1,731 @@
+import { GoogleGenAI } from '@google/genai';
+import type {
+  ExamDocument,
+  ExamQuestion,
+  ExamSection,
+  GenerateExamParams,
+} from '../src/types.ts';
+import { computeMatrixFromExam, generateId } from './store.ts';
+
+const MODEL_NAME = 'gemini-4-hydrogen';
+
+function getAiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    throw new Error(
+      'Chưa cấu hình GEMINI_API_KEY trên máy chủ. Vui lòng kiểm tra mục Settings > Secrets trong AI Studio.'
+    );
+  }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  });
+}
+
+async function callWithRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      const msg = err instanceof Error ? err.message : String(err);
+      // Do not retry auth or bad request errors
+      if (
+        msg.includes('400') ||
+        msg.includes('401') ||
+        msg.includes('403') ||
+        msg.includes('API_KEY_INVALID') ||
+        msg.includes('PERMISSION_DENIED')
+      ) {
+        throw err;
+      }
+      if (attempt < maxRetries) {
+        await new Promise((r) => setTimeout(r, 800 * Math.pow(2, attempt)));
+      }
+    }
+  }
+  throw lastError;
+}
+
+function formatGeminiError(err: unknown): string {
+  const raw = err instanceof Error ? err.message : String(err);
+  if (raw.includes('PERMISSION_DENIED') || raw.includes('API_KEY_INVALID') || raw.includes('403')) {
+    return 'API Key Gemini không hợp lệ hoặc chưa được cấp quyền. Vui lòng kiểm tra trong phần Settings > Secrets.';
+  }
+  if (raw.includes('RESOURCE_EXHAUSTED') || raw.includes('429')) {
+    return 'Hệ thống AI đang tạm hết hạn mức lượt gọi. Vui lòng thử lại sau ít phút hoặc nâng cấp API key trong Settings > Secrets.';
+  }
+  return raw || 'Không thể kết nối tới dịch vụ AI. Vui lòng thử lại.';
+}
+
+const QUESTION_SCHEMA = {
+  type: 'object',
+  properties: {
+    displayNumber: { type: 'string', description: 'Ví dụ: Câu 1, Bài 2' },
+    type: {
+      type: 'string',
+      enum: ['multiple_choice', 'true_false', 'fill_blank', 'short_answer', 'matching', 'essay'],
+    },
+    prompt: { type: 'string', description: 'Nội dung câu hỏi đầy đủ, rõ ràng' },
+    readingPassage: {
+      type: 'string',
+      description: 'Đoạn văn / ngữ liệu đọc hiểu nếu câu hỏi đi kèm bài đọc (nếu không có để chuỗi rỗng)',
+    },
+    options: {
+      type: 'array',
+      description: 'Các phương án A, B, C, D nếu là trắc nghiệm hoặc Đúng/Sai',
+      items: {
+        type: 'object',
+        properties: {
+          label: { type: 'string' },
+          text: { type: 'string' },
+        },
+        required: ['label', 'text'],
+      },
+    },
+    tableData: {
+      type: 'object',
+      description: 'Bảng biểu nếu câu hỏi có bảng dữ liệu',
+      properties: {
+        headers: { type: 'array', items: { type: 'string' } },
+        rows: { type: 'array', items: { type: 'array', items: { type: 'string' } } },
+      },
+      required: ['headers', 'rows'],
+    },
+    visualNote: {
+      type: 'string',
+      description: 'Mô tả chi tiết hình vẽ, sơ đồ, hình học trong đề nếu có',
+    },
+    points: { type: 'number' },
+    cognitiveLevel: {
+      type: 'string',
+      enum: ['nhan_biet', 'thong_hieu', 'van_dung'],
+    },
+    topic: { type: 'string', description: 'Chủ đề kiến thức chính của câu hỏi' },
+    correctAnswer: {
+      type: 'string',
+      description: 'Đáp án đúng (nếu trắc nghiệm ghi chữ cái A/B/C/D; nếu tự luận ghi đáp số/ý chính)',
+    },
+    acceptableAnswers: {
+      type: 'array',
+      items: { type: 'string' },
+      description: 'Các cách viết đáp án tương đương được chấp nhận cho chấm tự động',
+    },
+    solution: { type: 'string', description: 'Hướng dẫn giải chi tiết phù hợp học sinh tiểu học' },
+    gradingGuide: { type: 'string', description: 'Hướng dẫn chấm và biểu điểm từng ý' },
+    needsReview: {
+      type: 'boolean',
+      description: 'true nếu AI không chắc chắn do chữ mờ, hình khó đọc hoặc cần giáo viên kiểm tra lại',
+    },
+    reviewNote: { type: 'string', description: 'Ghi chú cụ thể lý do giáo viên cần rà soát câu này' },
+    answerLines: { type: 'integer', description: 'Số dòng kẻ trống gợi ý khi in file Word (ví dụ 3-8)' },
+  },
+  required: ['displayNumber', 'type', 'prompt', 'points', 'cognitiveLevel', 'correctAnswer', 'solution'],
+};
+
+const SECTION_SCHEMA = {
+  type: 'object',
+  properties: {
+    title: { type: 'string', description: 'Ví dụ: PHẦN I. TRẮC NGHIỆM (4,0 điểm)' },
+    instructions: { type: 'string' },
+    questions: {
+      type: 'array',
+      items: QUESTION_SCHEMA,
+    },
+  },
+  required: ['title', 'questions'],
+};
+
+const PDF_ANALYSIS_SCHEMA = {
+  type: 'object',
+  properties: {
+    readable: {
+      type: 'boolean',
+      description: 'false nếu file bị lỗi, trắng, quá mờ không thể đọc hoặc không chứa đề kiểm tra/bài tập',
+    },
+    unreadableReason: {
+      type: 'string',
+      description: 'Lý do chi tiết bằng tiếng Việt nếu readable=false',
+    },
+    title: { type: 'string' },
+    schoolName: { type: 'string' },
+    subject: { type: 'string' },
+    grade: { type: 'integer' },
+    textbookSet: { type: 'string' },
+    semester: { type: 'string' },
+    schoolYear: { type: 'string' },
+    durationMinutes: { type: 'integer' },
+    generalInstructions: { type: 'string' },
+    hasAnswerKeyInPdf: { type: 'boolean' },
+    topics: { type: 'array', items: { type: 'string' } },
+    qualityNotes: { type: 'array', items: { type: 'string' } },
+    sections: {
+      type: 'array',
+      items: SECTION_SCHEMA,
+    },
+  },
+  required: ['readable', 'title', 'subject', 'grade', 'durationMinutes', 'sections'],
+};
+
+function normalizeSections(rawSections: unknown[]): ExamSection[] {
+  let globalOrder = 1;
+  return (rawSections || []).map((secRaw, secIdx) => {
+    const sec = secRaw as Record<string, unknown>;
+    const rawQuestions = Array.isArray(sec.questions) ? sec.questions : [];
+    const questions: ExamQuestion[] = rawQuestions.map((qRaw, qIdx) => {
+      const q = qRaw as Record<string, unknown>;
+      const qType = String(q.type || 'essay') as ExamQuestion['type'];
+      const validTypes: ExamQuestion['type'][] = [
+        'multiple_choice',
+        'true_false',
+        'fill_blank',
+        'short_answer',
+        'matching',
+        'essay',
+      ];
+      const normalizedType = validTypes.includes(qType) ? qType : 'essay';
+      const cog = String(q.cognitiveLevel || 'nhan_biet');
+      const normalizedCog: ExamQuestion['cognitiveLevel'] =
+        cog === 'thong_hieu' || cog === 'van_dung' ? cog : 'nhan_biet';
+
+      const tableRaw = q.tableData as { headers?: unknown[]; rows?: unknown[][] } | undefined;
+      const hasValidTable =
+        tableRaw &&
+        Array.isArray(tableRaw.headers) &&
+        tableRaw.headers.length > 0 &&
+        Array.isArray(tableRaw.rows) &&
+        tableRaw.rows.length > 0;
+
+      const optionsRaw = Array.isArray(q.options) ? q.options : [];
+      const options = optionsRaw
+        .map((o) => {
+          const opt = o as Record<string, unknown>;
+          return {
+            label: String(opt.label || '').trim(),
+            text: String(opt.text || '').trim(),
+          };
+        })
+        .filter((o) => o.label || o.text);
+
+      return {
+        id: generateId(`q${secIdx + 1}_${qIdx + 1}`),
+        order: globalOrder++,
+        displayNumber: String(q.displayNumber || `Câu ${qIdx + 1}`),
+        type: normalizedType,
+        prompt: String(q.prompt || ''),
+        readingPassage: q.readingPassage ? String(q.readingPassage) : undefined,
+        options: options.length > 0 ? options : undefined,
+        tableData: hasValidTable
+          ? {
+              headers: tableRaw!.headers!.map((h) => String(h ?? '')),
+              rows: tableRaw!.rows!.map((row) =>
+                Array.isArray(row) ? row.map((cell) => String(cell ?? '')) : []
+              ),
+            }
+          : undefined,
+        visualNote: q.visualNote ? String(q.visualNote) : undefined,
+        points: typeof q.points === 'number' && !Number.isNaN(q.points) ? q.points : 1,
+        cognitiveLevel: normalizedCog,
+        topic: q.topic ? String(q.topic) : undefined,
+        correctAnswer: String(q.correctAnswer || ''),
+        acceptableAnswers: Array.isArray(q.acceptableAnswers)
+          ? q.acceptableAnswers.map((a) => String(a)).filter(Boolean)
+          : undefined,
+        solution: String(q.solution || ''),
+        gradingGuide: q.gradingGuide ? String(q.gradingGuide) : undefined,
+        needsReview: Boolean(q.needsReview),
+        reviewNote: q.reviewNote ? String(q.reviewNote) : undefined,
+        verifiedByTeacher: false,
+        answerLines:
+          typeof q.answerLines === 'number' && q.answerLines > 0
+            ? Math.min(12, Math.max(2, Math.round(q.answerLines)))
+            : normalizedType === 'essay'
+              ? 5
+              : 2,
+      };
+    });
+
+    return {
+      id: generateId(`sec${secIdx + 1}`),
+      title: String(sec.title || `PHẦN ${secIdx + 1}`),
+      instructions: sec.instructions ? String(sec.instructions) : undefined,
+      questions,
+    };
+  });
+}
+
+export async function analyzePdfExam(
+  buffer: Buffer,
+  mimeType: string,
+  fileName: string
+): Promise<{
+  readable: boolean;
+  unreadableReason?: string;
+  exam?: ExamDocument;
+}> {
+  const ai = getAiClient();
+  const base64 = buffer.toString('base64');
+  const contentType = mimeType === 'application/pdf' ? 'document' : 'image';
+
+  const systemInstruction = `Bạn là chuyên gia số hóa và thẩm định đề kiểm tra Tiểu học Việt Nam (Chương trình GDPT 2018).
+NHIỆM VỤ: Đọc CHÍNH XÁC 100% nội dung từ file PDF/hình ảnh đề kiểm tra được tải lên để TÁI TẠO ĐỀ GỐC.
+
+QUY TẮC TUYỆT ĐỐI VỀ ĐỘ CHÍNH XÁC:
+1. KHÔNG BAO GIỜ tự bịa câu hỏi, tự bịa số liệu hoặc tự sáng tác nội dung nếu file bị trắng, bị lỗi, quá mờ hoặc không phải đề kiểm tra/bài tập. Nếu không đọc được, BẮT BUỘC đặt "readable": false và ghi rõ lý do bằng tiếng Việt trong "unreadableReason".
+2. ĐÂY LÀ CHẾ ĐỘ SAO CHÉP NGUYÊN BẢN (KHÔNG PHẢI SÁNG TẠO):
+   - Giữ nguyên từng từ, từng câu hỏi, từng con số, phép tính và ký hiệu toán học (×, ÷, ², ³, °, phân số dạng a/b).
+   - Giữ nguyên thứ tự câu hỏi, cách chia phần (Phần I, Phần II...), hướng dẫn làm bài và số điểm từng câu.
+   - Nếu có bảng biểu, trích xuất đầy đủ vào "tableData".
+   - Nếu có hình vẽ, sơ đồ, hình học, biểu đồ, mô tả cực kỳ rõ ràng vào "visualNote" (ghi rõ số đo, nhãn đỉnh A, B, C, nội dung hình).
+   - Nếu đề gốc có sẵn đáp án, giữ nguyên đáp án gốc; nếu đề gốc chưa có đáp án, hãy tính toán/giải cẩn thận để điền gợi ý vào "correctAnswer" và "solution", đồng thời kiểm tra lại phép tính Toán và chính tả Tiếng Việt.
+3. ĐÁNH DẤU CÂU CHƯA CHẮC CHẮN: Nếu bất kỳ câu nào có chữ bị mờ, nét scan mất góc, hình ảnh phức tạp hoặc thiếu điểm số rõ ràng, BẮT BUỘC đặt "needsReview": true và giải thích cụ thể trong "reviewNote" để giáo viên kiểm tra.
+4. PHÂN TÍCH MA TRẬN: Xác định chính xác môn học, lớp (1-5), bộ sách giáo khoa (nếu nhận biết được, mặc định "Kết nối tri thức với cuộc sống" nếu không ghi rõ), học kỳ, thời gian làm bài, chủ đề kiến thức và mức độ nhận thức (nhan_biet, thong_hieu, van_dung) của từng câu.`;
+
+  try {
+    const interaction = await callWithRetry(() =>
+      ai.interactions.create({
+        model: MODEL_NAME,
+        system_instruction: systemInstruction,
+        input: [
+          {
+            type: contentType,
+            mime_type: mimeType,
+            data: base64,
+          },
+          {
+            type: 'text',
+            text: `Hãy đọc và trích xuất nguyên văn đề kiểm tra từ tài liệu "${fileName}" theo đúng cấu trúc JSON yêu cầu. Tuyệt đối không thay đổi đề gốc và không bịa đặt nếu không đọc được.`,
+          },
+        ],
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: PDF_ANALYSIS_SCHEMA,
+        },
+        store: false,
+      })
+    );
+
+    const rawText = interaction.output_text?.trim();
+    if (!rawText) {
+      return {
+        readable: false,
+        unreadableReason: 'AI không nhận được dữ liệu văn bản từ tài liệu này. Vui lòng kiểm tra lại file PDF.',
+      };
+    }
+
+    const parsed = JSON.parse(rawText) as Record<string, unknown>;
+    if (parsed.readable === false) {
+      return {
+        readable: false,
+        unreadableReason:
+          String(parsed.unreadableReason || '') ||
+          'File PDF bị mờ, trắng hoặc không chứa nội dung đề kiểm tra có thể nhận diện.',
+      };
+    }
+
+    const sections = normalizeSections(Array.isArray(parsed.sections) ? parsed.sections : []);
+    const totalQuestions = sections.reduce((sum, s) => sum + s.questions.length, 0);
+    if (totalQuestions === 0) {
+      return {
+        readable: false,
+        unreadableReason:
+          'Không tìm thấy câu hỏi nào trong tài liệu PDF. Vui lòng kiểm tra lại file hoặc tải lên bản rõ nét hơn.',
+      };
+    }
+
+    const subject = String(parsed.subject || 'Toán').trim();
+    const gradeNum = Math.min(5, Math.max(1, Number(parsed.grade) || 4));
+    const textbookSet = String(parsed.textbookSet || 'Kết nối tri thức với cuộc sống').trim();
+    const semester = String(parsed.semester || 'Học kỳ 1').trim();
+    const durationMinutes = Math.max(10, Math.min(120, Number(parsed.durationMinutes) || 40));
+    const existingTopics = Array.isArray(parsed.topics)
+      ? parsed.topics.map((t) => String(t)).filter(Boolean)
+      : [];
+
+    const { matrix, totalPoints } = computeMatrixFromExam(sections, {
+      subject,
+      grade: gradeNum,
+      textbookSet,
+      semester,
+      durationMinutes,
+      existingTopics,
+    });
+
+    const now = new Date().toISOString();
+    const exam: ExamDocument = {
+      id: generateId('exam'),
+      title: String(parsed.title || `Đề kiểm tra ${subject} lớp ${gradeNum}`),
+      examCode: 'Đề gốc từ PDF',
+      mode: 'uploaded_pdf',
+      schoolName: String(parsed.schoolName || 'Trường Tiểu học ...'),
+      subject,
+      grade: gradeNum,
+      textbookSet,
+      semester,
+      schoolYear: String(parsed.schoolYear || '2026 - 2027'),
+      durationMinutes,
+      totalPoints,
+      generalInstructions: parsed.generalInstructions ? String(parsed.generalInstructions) : undefined,
+      sections,
+      matrix,
+      approvedByTeacher: false,
+      hasAnswerKey: Boolean(parsed.hasAnswerKeyInPdf) || sections.some((s) => s.questions.some((q) => Boolean(q.correctAnswer))),
+      hasGradingGuide: sections.some((s) => s.questions.some((q) => Boolean(q.gradingGuide))),
+      createdAt: now,
+      updatedAt: now,
+      sourceFileName: fileName,
+      qualityNotes: Array.isArray(parsed.qualityNotes)
+        ? parsed.qualityNotes.map((n) => String(n)).filter(Boolean)
+        : [],
+    };
+
+    return { readable: true, exam };
+  } catch (err) {
+    throw new Error(formatGeminiError(err));
+  }
+}
+
+const GENERATED_EXAM_SCHEMA = {
+  type: 'object',
+  properties: {
+    title: { type: 'string' },
+    generalInstructions: { type: 'string' },
+    qualityNotes: {
+      type: 'array',
+      items: { type: 'string' },
+      description: 'Tóm tắt kết quả tự kiểm tra phép tính Toán / chính tả Tiếng Việt và mức độ bám sát chương trình',
+    },
+    sections: {
+      type: 'array',
+      items: SECTION_SCHEMA,
+    },
+  },
+  required: ['title', 'sections', 'qualityNotes'],
+};
+
+export async function generateNewExamVariant(
+  sourceExam: ExamDocument,
+  params: GenerateExamParams,
+  variantNumber: number,
+  priorVariantSummaries: string[]
+): Promise<ExamDocument> {
+  const ai = getAiClient();
+
+  const difficultyLabels: Record<GenerateExamParams['difficultyMode'], string> = {
+    equivalent: 'TƯƠNG ĐƯƠNG độ khó đề mẫu (giữ đúng tỷ lệ Nhận biết / Thông hiểu / Vận dụng)',
+    advanced: 'NÂNG CAO NHẸ (tăng độ sâu tư duy ở các câu Vận dụng nhưng vẫn nằm trong chương trình Tiểu học)',
+    foundational: 'CỦNG CỐ CƠ BẢN (chú trọng nắm chắc kiến thức nền tảng, phù hợp học sinh cần ôn tập)',
+  };
+
+  const compactSource = {
+    title: sourceExam.title,
+    subject: sourceExam.subject,
+    grade: sourceExam.grade,
+    durationMinutes: sourceExam.durationMinutes,
+    totalPoints: sourceExam.totalPoints,
+    matrix: sourceExam.matrix,
+    sections: sourceExam.sections.map((s) => ({
+      title: s.title,
+      instructions: s.instructions,
+      questions: s.questions.map((q) => ({
+        displayNumber: q.displayNumber,
+        type: q.type,
+        points: q.points,
+        cognitiveLevel: q.cognitiveLevel,
+        topic: q.topic,
+        promptPreview: q.prompt.slice(0, 260),
+        hasOptions: Boolean(q.options?.length),
+        hasTable: Boolean(q.tableData),
+        hasVisual: Boolean(q.visualNote),
+      })),
+    })),
+  };
+
+  const examCode =
+    params.variantCount > 1 ? `Mã đề ${String(variantNumber).padStart(2, '0')}` : 'Đề mới 01';
+
+  const systemInstruction = `Bạn là giáo viên cốt cán và chuyên gia biên soạn đề kiểm tra Tiểu học Việt Nam theo Chương trình GDPT 2018.
+NHIỆM VỤ: Tạo ${examCode} MỚI dựa trên ma trận và cấu trúc đề mẫu được cung cấp.
+
+NGUYÊN TẮC BẮT BUỘC:
+1. ${params.keepStructure ? 'GIỮ NGUYÊN CẤU TRÚC đề mẫu: đúng số phần, đúng số lượng câu hỏi, đúng loại câu hỏi, đúng thang điểm từng câu và tổng điểm, đúng tỷ lệ mức độ nhận thức (Nhận biết / Thông hiểu / Vận dụng).' : 'Tối ưu cấu trúc rõ ràng, cân đối tổng điểm 10,0 điểm phù hợp chương trình học.'}
+2. THAY ĐỔI HOÀN TOÀN nội dung câu hỏi, ngữ liệu, số liệu và tình huống so với đề mẫu (tuyệt đối KHÔNG sao chép nguyên văn câu hỏi từ đề mẫu).
+3. ${priorVariantSummaries.length > 0 ? `Đây là ${examCode} trong bộ ${params.variantCount} mã đề. KHÔNG trùng lặp câu hỏi/số liệu với các mã đề đã tạo trước đó, nhưng PHẢI đảm bảo độ khó tương đương.` : 'Đảm bảo câu hỏi tự nhiên, trong sáng, gần gũi với học sinh tiểu học.'}
+4. CHÍNH XÁC TUYỆT ĐỐI:
+   - Môn Toán: Tự kiểm tra từng phép tính nhẩm, phép chia hết, đơn vị đo, kết quả cuối cùng phải khớp chính xác 100% với một trong 4 phương án A/B/C/D (nếu là trắc nghiệm) và lời giải từng bước phù hợp học sinh lớp ${params.grade}.
+   - Môn Tiếng Việt: Kiểm tra kỹ chính tả, ngữ pháp, dấu câu, ngữ liệu phù hợp độ tuổi lớp ${params.grade}, đáp án rõ ràng.
+   - KHÔNG tạo kiến thức vượt quá chương trình Lớp ${params.grade} - ${params.semester} - Bộ sách ${params.textbookSet}.
+5. ${params.includeAnswers ? 'Cung cấp đầy đủ correctAnswer, acceptableAnswers (nếu điền khuyết/trả lời ngắn) và solution chi tiết cho mọi câu.' : 'Vẫn điền correctAnswer ngắn gọn để hệ thống hỗ trợ kiểm tra nội bộ và ghi chú trong solution.'}
+6. ${params.includeGradingGuide ? 'Cung cấp hướng dẫn chấm và phân bổ điểm cụ thể (gradingGuide) cho từng câu.' : 'Ghi ngắn gọn thang điểm trong gradingGuide.'}
+7. Nếu có câu hỏi nào liên quan hình vẽ/sơ đồ hoặc cần giáo viên rà soát lại ngữ liệu, đánh dấu needsReview: true và ghi chú vào reviewNote.`;
+
+  const userPrompt = `Hãy biên soạn ${examCode} mới với các thông số sau:
+- Trường: ${params.schoolName}
+- Môn học: ${params.subject}
+- Khối lớp: Lớp ${params.grade}
+- Bộ sách giáo khoa: ${params.textbookSet}
+- Học kỳ: ${params.semester} (Năm học ${params.schoolYear})
+- Thời gian làm bài: ${params.durationMinutes} phút
+- Mức độ yêu cầu: ${difficultyLabels[params.difficultyMode]}
+${params.customFocusNote ? `- Ghi chú thêm của giáo viên: ${params.customFocusNote}` : ''}
+
+CẤU TRÚC & MA TRẬN ĐỀ MẪU CẦN BÁM SÁT:
+${JSON.stringify(compactSource, null, 2)}
+
+${
+  priorVariantSummaries.length > 0
+    ? `TÓM TẮT CÁC MÃ ĐỀ ĐÃ TẠO TRƯỚC ĐÓ (TRÁNH TRÙNG LẶP SỐ LIỆU / NGỮ LIỆU):\n${priorVariantSummaries.join('\n')}`
+    : ''
+}`;
+
+  try {
+    const interaction = await callWithRetry(() =>
+      ai.interactions.create({
+        model: MODEL_NAME,
+        system_instruction: systemInstruction,
+        input: userPrompt,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: GENERATED_EXAM_SCHEMA,
+        },
+        store: false,
+      })
+    );
+
+    const rawText = interaction.output_text?.trim();
+    if (!rawText) {
+      throw new Error('AI không trả về dữ liệu đề thi. Vui lòng thử lại.');
+    }
+
+    const parsed = JSON.parse(rawText) as Record<string, unknown>;
+    const sections = normalizeSections(Array.isArray(parsed.sections) ? parsed.sections : []);
+    if (sections.reduce((acc, s) => acc + s.questions.length, 0) === 0) {
+      throw new Error('Đề thi AI sinh ra chưa có câu hỏi nào. Vui lòng thử lại.');
+    }
+
+    const { matrix, totalPoints } = computeMatrixFromExam(sections, {
+      subject: params.subject,
+      grade: params.grade,
+      textbookSet: params.textbookSet,
+      semester: params.semester,
+      durationMinutes: params.durationMinutes,
+    });
+
+    const now = new Date().toISOString();
+    return {
+      id: generateId('exam'),
+      title:
+        String(parsed.title || '').trim() ||
+        `Đề kiểm tra ${params.semester} - Môn ${params.subject} lớp ${params.grade} (${examCode})`,
+      examCode,
+      mode: 'generated',
+      parentSourceId: sourceExam.id,
+      schoolName: params.schoolName,
+      subject: params.subject,
+      grade: params.grade,
+      textbookSet: params.textbookSet,
+      semester: params.semester,
+      schoolYear: params.schoolYear,
+      durationMinutes: params.durationMinutes,
+      totalPoints,
+      generalInstructions: parsed.generalInstructions
+        ? String(parsed.generalInstructions)
+        : sourceExam.generalInstructions || 'Học sinh đọc kỹ đề và làm bài cẩn thận.',
+      sections,
+      matrix,
+      approvedByTeacher: false,
+      hasAnswerKey: params.includeAnswers,
+      hasGradingGuide: params.includeGradingGuide,
+      createdAt: now,
+      updatedAt: now,
+      qualityNotes: Array.isArray(parsed.qualityNotes)
+        ? parsed.qualityNotes.map((n) => String(n)).filter(Boolean)
+        : [],
+    };
+  } catch (err) {
+    throw new Error(formatGeminiError(err));
+  }
+}
+
+const ANSWER_KEY_SCHEMA = {
+  type: 'object',
+  properties: {
+    qualityNotes: { type: 'array', items: { type: 'string' } },
+    answers: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          questionId: { type: 'string' },
+          correctAnswer: { type: 'string' },
+          acceptableAnswers: { type: 'array', items: { type: 'string' } },
+          solution: { type: 'string' },
+          gradingGuide: { type: 'string' },
+          needsReview: { type: 'boolean' },
+          reviewNote: { type: 'string' },
+        },
+        required: ['questionId', 'correctAnswer', 'solution', 'gradingGuide'],
+      },
+    },
+  },
+  required: ['answers', 'qualityNotes'],
+};
+
+export async function generateAnswerKeyForExam(exam: ExamDocument): Promise<ExamDocument> {
+  const ai = getAiClient();
+  const flatQuestions = exam.sections.flatMap((s) =>
+    s.questions.map((q) => ({
+      questionId: q.id,
+      displayNumber: q.displayNumber,
+      type: q.type,
+      prompt: q.prompt,
+      readingPassage: q.readingPassage,
+      options: q.options,
+      tableData: q.tableData,
+      visualNote: q.visualNote,
+      points: q.points,
+    }))
+  );
+
+  const systemInstruction = `Bạn là giáo viên tiểu học dày dạn kinh nghiệm thẩm định đáp án và hướng dẫn chấm cho môn ${exam.subject} lớp ${exam.grade}.
+NHIỆM VỤ: Tạo và kiểm chứng đáp án, lời giải chi tiết và biểu điểm chấm cho từng câu hỏi trong đề.
+YÊU CẦU:
+- Môn Toán: Tự kiểm tra cẩn thận từng bước tính toán, đáp số, đơn vị đo. Nếu đề bài có lỗi số liệu hoặc đáp án trắc nghiệm không khớp, đặt needsReview: true và ghi rõ trong reviewNote.
+- Môn Tiếng Việt: Kiểm tra chính tả, ngữ pháp, đưa ra đáp án rõ ràng, mạch lạc phù hợp học sinh lớp ${exam.grade}.
+- Ghi biểu điểm chi tiết (gradingGuide) cộng lại khớp chính xác với số điểm (points) của từng câu.`;
+
+  try {
+    const interaction = await callWithRetry(() =>
+      ai.interactions.create({
+        model: MODEL_NAME,
+        system_instruction: systemInstruction,
+        input: `Hãy tạo và kiểm chứng đáp án + hướng dẫn chấm cho toàn bộ các câu hỏi sau của đề "${exam.title}":\n${JSON.stringify(flatQuestions, null, 2)}`,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: ANSWER_KEY_SCHEMA,
+        },
+        store: false,
+      })
+    );
+
+    const rawText = interaction.output_text?.trim();
+    if (!rawText) throw new Error('Không nhận được kết quả tạo đáp án từ AI.');
+
+    const parsed = JSON.parse(rawText) as {
+      qualityNotes?: string[];
+      answers?: Array<{
+        questionId: string;
+        correctAnswer: string;
+        acceptableAnswers?: string[];
+        solution: string;
+        gradingGuide: string;
+        needsReview?: boolean;
+        reviewNote?: string;
+      }>;
+    };
+
+    const byId = new Map((parsed.answers || []).map((a) => [a.questionId, a]));
+
+    const updatedSections = exam.sections.map((sec) => ({
+      ...sec,
+      questions: sec.questions.map((q) => {
+        const match = byId.get(q.id);
+        if (!match) return q;
+        return {
+          ...q,
+          correctAnswer: match.correctAnswer,
+          acceptableAnswers: match.acceptableAnswers?.length ? match.acceptableAnswers : q.acceptableAnswers,
+          solution: match.solution,
+          gradingGuide: match.gradingGuide,
+          needsReview: Boolean(match.needsReview) || q.needsReview,
+          reviewNote: match.reviewNote || q.reviewNote,
+        };
+      }),
+    }));
+
+    return {
+      ...exam,
+      sections: updatedSections,
+      hasAnswerKey: true,
+      hasGradingGuide: true,
+      qualityNotes: parsed.qualityNotes?.length ? parsed.qualityNotes : exam.qualityNotes,
+      updatedAt: new Date().toISOString(),
+    };
+  } catch (err) {
+    throw new Error(formatGeminiError(err));
+  }
+}
+
+const ESSAY_GRADE_SCHEMA = {
+  type: 'object',
+  properties: {
+    suggestedPoints: { type: 'number' },
+    feedback: {
+      type: 'string',
+      description: 'Nhận xét nhẹ nhàng, khích lệ và chỉ rõ chỗ cần sửa cho học sinh tiểu học',
+    },
+    isFullyCorrect: { type: 'boolean' },
+  },
+  required: ['suggestedPoints', 'feedback', 'isFullyCorrect'],
+};
+
+export async function aiAssistGradeEssay(
+  question: ExamQuestion,
+  studentAnswer: string,
+  subject: string,
+  grade: number
+): Promise<{ suggestedPoints: number; feedback: string; isFullyCorrect: boolean }> {
+  const ai = getAiClient();
+
+  const systemInstruction = `Bạn là trợ lý chấm bài tự luận Tiểu học (Môn ${subject}, Lớp ${grade}).
+Hãy đối chiếu bài làm của học sinh với đáp án và biểu điểm đã được giáo viên phê duyệt.
+- Chấm điểm công bằng, tối đa ${question.points} điểm (có thể lẻ 0.25 hoặc 0.5 điểm).
+- Nếu học sinh bỏ trống hoặc trả lời không liên quan, cho 0 điểm và nhắc nhở nhẹ nhàng.
+- Nhận xét bằng tiếng Việt thân thiện, khích lệ, giúp học sinh hiểu mình đúng ở đâu và cần sửa gì.`;
+
+  try {
+    const interaction = await callWithRetry(() =>
+      ai.interactions.create({
+        model: MODEL_NAME,
+        system_instruction: systemInstruction,
+        input: `Đề bài (${question.points} điểm): ${question.prompt}
+Đáp án chuẩn: ${question.correctAnswer}
+Lời giải mẫu: ${question.solution}
+Hướng dẫn chấm: ${question.gradingGuide || 'Chấm theo mức độ đúng của lời giải và đáp số.'}
+
+BÀI LÀM CỦA HỌC SINH:
+${studentAnswer || '(Học sinh chưa làm câu này)'}`,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: ESSAY_GRADE_SCHEMA,
+        },
+        store: false,
+      })
+    );
+
+    const rawText = interaction.output_text?.trim();
+    if (!rawText) throw new Error('AI không trả về gợi ý chấm bài.');
+
+    const parsed = JSON.parse(rawText) as {
+      suggestedPoints: number;
+      feedback: string;
+      isFullyCorrect: boolean;
+    };
+    const clamped = Math.max(
+      0,
+      Math.min(question.points, Math.round((Number(parsed.suggestedPoints) || 0) * 4) / 4)
+    );
+    return {
+      suggestedPoints: clamped,
+      feedback: String(parsed.feedback || ''),
+      isFullyCorrect: Boolean(parsed.isFullyCorrect),
+    };
+  } catch (err) {
+    throw new Error(formatGeminiError(err));
+  }
+}

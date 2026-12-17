@@ -3,6 +3,7 @@ import {
   BorderStyle,
   Document,
   Footer,
+  ImageRun,
   Packer,
   PageBreak,
   PageNumber,
@@ -17,6 +18,7 @@ import {
 } from 'docx';
 import type { ExamDocument, ExamQuestion } from '../types';
 import { formatPoints, removeVietnameseTones } from './api';
+import { renderVisualToPngBuffer } from './visualSvg';
 
 export type DocxExportMode = 'exam_only' | 'answers_only' | 'separate_files' | 'combined';
 
@@ -243,7 +245,7 @@ function buildQuestionTable(tableData: NonNullable<ExamQuestion['tableData']>, s
   });
 }
 
-function buildExamBodyElements(exam: ExamDocument, sizeHalfPt: number): Array<Paragraph | Table> {
+async function buildExamBodyElements(exam: ExamDocument, sizeHalfPt: number): Promise<Array<Paragraph | Table>> {
   const elements: Array<Paragraph | Table> = [];
 
   elements.push(buildExamHeaderTable(exam, sizeHalfPt));
@@ -279,10 +281,10 @@ function buildExamBodyElements(exam: ExamDocument, sizeHalfPt: number): Array<Pa
     for (const q of section.questions) {
       if (q.readingPassage) {
         elements.push(
-          new Paragraph({
-            spacing: { before: 80, after: 80 },
-            indent: { left: 240, right: 240 },
-            children: [makeRun(q.readingPassage, sizeHalfPt - 2, { italics: true })],
+          ...makeMultilineParagraphs(q.readingPassage, sizeHalfPt - 2, {
+            italics: true,
+            indentLeft: 240,
+            spacingAfter: 80,
           })
         );
       }
@@ -299,7 +301,31 @@ function buildExamBodyElements(exam: ExamDocument, sizeHalfPt: number): Array<Pa
         })
       );
 
-      if (q.visualNote) {
+      let embeddedVisualImage = false;
+      if (q.visualSpec) {
+        const png = await renderVisualToPngBuffer(q.visualSpec);
+        if (png) {
+          elements.push(
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              spacing: { before: 80, after: 80 },
+              children: [
+                new ImageRun({
+                  type: 'png',
+                  data: png.data,
+                  transformation: {
+                    width: png.width,
+                    height: png.height,
+                  },
+                }),
+              ],
+            })
+          );
+          embeddedVisualImage = true;
+        }
+      }
+
+      if (!embeddedVisualImage && q.visualNote) {
         elements.push(
           new Table({
             width: { size: 100, type: WidthType.PERCENTAGE },
@@ -651,7 +677,8 @@ export async function exportExamToDocx(
   const exportedFiles: string[] = [];
 
   if (options.mode === 'exam_only') {
-    const doc = createStyledDoc(buildExamBodyElements(exam, sizeHalfPt), sizeHalfPt);
+    const body = await buildExamBodyElements(exam, sizeHalfPt);
+    const doc = createStyledDoc(body, sizeHalfPt);
     const blob = await Packer.toBlob(doc);
     const fileName = `${baseName}.docx`;
     triggerDownload(blob, fileName);
@@ -663,8 +690,9 @@ export async function exportExamToDocx(
     triggerDownload(blob, fileName);
     exportedFiles.push(fileName);
   } else if (options.mode === 'combined') {
+    const body = await buildExamBodyElements(exam, sizeHalfPt);
     const children: Array<Paragraph | Table> = [
-      ...buildExamBodyElements(exam, sizeHalfPt),
+      ...body,
       new Paragraph({ children: [new PageBreak()] }),
       ...buildAnswerKeyElements(exam, sizeHalfPt),
     ];
@@ -674,7 +702,8 @@ export async function exportExamToDocx(
     triggerDownload(blob, fileName);
     exportedFiles.push(fileName);
   } else if (options.mode === 'separate_files') {
-    const examDoc = createStyledDoc(buildExamBodyElements(exam, sizeHalfPt), sizeHalfPt);
+    const body = await buildExamBodyElements(exam, sizeHalfPt);
+    const examDoc = createStyledDoc(body, sizeHalfPt);
     const examBlob = await Packer.toBlob(examDoc);
     const examFileName = `${baseName}.docx`;
     triggerDownload(examBlob, examFileName);

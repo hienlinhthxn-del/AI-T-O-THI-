@@ -23,6 +23,7 @@ interface DashboardViewProps {
   onNavigate: (tab: 'recreate' | 'generate' | 'library' | 'results') => void;
   onOpenExam: (examId: string) => void;
   onSeedSample: () => Promise<void>;
+  onSeedSamplePack: () => Promise<void>;
 }
 
 const HERO_IMAGE = '/src/assets/images/teacher_desk_hero_1797475461925.jpg';
@@ -35,9 +36,11 @@ export function DashboardView({
   onNavigate,
   onOpenExam,
   onSeedSample,
+  onSeedSamplePack,
 }: DashboardViewProps) {
   const [imgError, setImgError] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [seedingPack, setSeedingPack] = useState(false);
 
   const handleSeed = async () => {
     setSeeding(true);
@@ -45,6 +48,15 @@ export function DashboardView({
       await onSeedSample();
     } finally {
       setSeeding(false);
+    }
+  };
+
+  const handleSeedPack = async () => {
+    setSeedingPack(true);
+    try {
+      await onSeedSamplePack();
+    } finally {
+      setSeedingPack(false);
     }
   };
 
@@ -242,13 +254,23 @@ export function DashboardView({
                 Nhấn vào từng đề để chỉnh sửa, xuất Word hoặc tạo link luyện tập
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('library')}
-              className="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap shrink-0"
-            >
-              Xem tất cả
-            </button>
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                disabled={seedingPack}
+                onClick={handleSeedPack}
+                className="text-xs font-semibold text-emerald-700 hover:underline whitespace-nowrap disabled:opacity-60"
+              >
+                {seedingPack ? 'Đang nạp...' : 'Nạp 5 phiếu mẫu có hình'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('library')}
+                className="text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap shrink-0"
+              >
+                Xem tất cả
+              </button>
+            </div>
           </div>
 
           {recentExams.length === 0 ? (
@@ -259,25 +281,26 @@ export function DashboardView({
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-slate-800">Chưa có đề kiểm tra nào</p>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Thầy cô có thể tải lên file PDF đề cũ hoặc tải nhanh 1 đề mẫu Toán lớp 4 chuẩn
-                  GDPT 2018 để trải nghiệm ngay các tính năng.
+                  Thầy cô có thể tải lên file PDF đề cũ hoặc nạp ngay 5 phiếu mẫu Toán &amp; Tiếng
+                  Việt lớp 1 có đầy đủ hình vẽ minh họa để trải nghiệm.
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <button
                   type="button"
-                  onClick={() => onNavigate('recreate')}
-                  className="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors"
+                  disabled={seedingPack}
+                  onClick={handleSeedPack}
+                  className="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
-                  Tải PDF đề kiểm tra
+                  {seedingPack ? 'Đang nạp 5 phiếu mẫu...' : 'Nạp 5 phiếu mẫu Toán & Tiếng Việt (có hình)'}
                 </button>
                 <button
                   type="button"
                   disabled={seeding}
                   onClick={handleSeed}
-                  className="px-4 py-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 transition-colors disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
-                  {seeding ? 'Đang tạo đề mẫu...' : 'Tạo 1 đề mẫu Toán lớp 4 dùng thử'}
+                  {seeding ? 'Đang tạo đề mẫu...' : 'Tạo 1 đề mẫu Toán lớp 4'}
                 </button>
               </div>
             </div>

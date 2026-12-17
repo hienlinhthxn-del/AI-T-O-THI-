@@ -12,6 +12,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PracticeSubmission, PublicPracticeExam } from '../types';
 import { api, formatPoints } from '../utils/api';
+import { ExamVisualRenderer } from './ExamVisualRenderer';
 
 interface StudentPracticeViewProps {
   shareId: string;
@@ -317,10 +318,9 @@ export function StudentPracticeView({
                         </p>
                       </div>
 
-                      {q.visualNote && (
-                        <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-200 text-base text-blue-950">
-                          <span className="font-bold">Hình minh họa: </span>
-                          {q.visualNote}
+                      {(q.visualSpec || q.visualNote) && (
+                        <div className="flex justify-center">
+                          <ExamVisualRenderer visualSpec={q.visualSpec} visualNote={q.visualNote} />
                         </div>
                       )}
 

@@ -1,0 +1,2749 @@
+{
+  "pdfs": [
+    {
+      "id": "pdf_72fb79329c19",
+      "fileName": "PHIẾU 6 n h.pdf",
+      "mimeType": "application/pdf",
+      "fileSize": 282798,
+      "uploadedAt": "2026-12-17T03:24:38.165Z",
+      "readable": true,
+      "parsedExam": {
+        "id": "exam_d19e5dbdf372",
+        "title": "PHIẾU BÀI TẬP",
+        "examCode": "Đề gốc từ PDF",
+        "mode": "uploaded_pdf",
+        "schoolName": "Trường Tiểu học ...",
+        "subject": "Toán",
+        "grade": 1,
+        "textbookSet": "Kết nối tri thức với cuộc sống",
+        "semester": "Học kì 1",
+        "schoolYear": "2026 - 2027",
+        "durationMinutes": 40,
+        "totalPoints": 10,
+        "generalInstructions": "Làm bài trực tiếp vào phiếu bài tập.",
+        "sections": [
+          {
+            "id": "sec1_caea3cf28d92",
+            "title": "PHẦN I. TRẮC NGHIỆM",
+            "instructions": "Khoanh tròn vào chữ cái đặt trước câu trả lời đúng hoặc thực hiện theo yêu cầu.",
+            "questions": [
+              {
+                "id": "q1_1_30cf81438599",
+                "order": 1,
+                "displayNumber": "Câu 1",
+                "type": "multiple_choice",
+                "prompt": "Số bé nhất là:",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "6"
+                  },
+                  {
+                    "label": "B",
+                    "text": "4"
+                  },
+                  {
+                    "label": "C",
+                    "text": "7"
+                  }
+                ],
+                "points": 0.5,
+                "cognitiveLevel": "nhan_biet",
+                "topic": "So sánh số",
+                "correctAnswer": "B",
+                "solution": "So sánh các số 6, 4, 7 ta có 4 là số bé nhất.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_2_4afcda25f612",
+                "order": 2,
+                "displayNumber": "Câu 2",
+                "type": "multiple_choice",
+                "prompt": ">, <, =\n8 .... 5",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": ">"
+                  },
+                  {
+                    "label": "B",
+                    "text": "<"
+                  },
+                  {
+                    "label": "C",
+                    "text": "＝"
+                  }
+                ],
+                "points": 0.5,
+                "cognitiveLevel": "nhan_biet",
+                "topic": "So sánh số",
+                "correctAnswer": "A",
+                "solution": "Vì 8 lớn hơn 5 nên ta điền dấu >.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_3_8ad42d57cca6",
+                "order": 3,
+                "displayNumber": "Câu 3",
+                "type": "fill_blank",
+                "prompt": "Số?",
+                "visualNote": "Hình vẽ 2 hộp bút chì. Hộp bên trái có 8 chiếc bút chì. Hộp bên phải có 6 chiếc bút chì.",
+                "points": 0.5,
+                "cognitiveLevel": "nhan_biet",
+                "topic": "Đếm số lượng",
+                "correctAnswer": "8 và 6",
+                "acceptableAnswers": [
+                  "8, 6",
+                  "8; 6"
+                ],
+                "solution": "Đếm số bút chì ở hộp thứ nhất ta được 8, hộp thứ hai ta được 6.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_4_c2c94b5524fa",
+                "order": 4,
+                "displayNumber": "Câu 4",
+                "type": "true_false",
+                "prompt": "Đúng ghi Đ; sai ghi S\n4 < 5    [  ]        7 > 9    [  ]",
+                "points": 0.5,
+                "cognitiveLevel": "thong_hieu",
+                "topic": "So sánh số",
+                "correctAnswer": "Đ, S",
+                "solution": "4 < 5 là đúng (Đ); 7 > 9 là sai (S vì 7 nhỏ hơn 9).",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_5_b29fd1111996",
+                "order": 5,
+                "displayNumber": "Câu 5",
+                "type": "multiple_choice",
+                "prompt": "Kết quả của phép tính 5 + 4 là:",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "1"
+                  },
+                  {
+                    "label": "B",
+                    "text": "9"
+                  },
+                  {
+                    "label": "C",
+                    "text": "8"
+                  }
+                ],
+                "points": 0.5,
+                "cognitiveLevel": "nhan_biet",
+                "topic": "Phép cộng trong phạm vi 10",
+                "correctAnswer": "B",
+                "solution": "5 + 4 = 9.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_6_70f251e7548a",
+                "order": 6,
+                "displayNumber": "Câu 6",
+                "type": "multiple_choice",
+                "prompt": "Kết quả của phép tính 5 - 3 là:",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "2"
+                  },
+                  {
+                    "label": "B",
+                    "text": "8"
+                  },
+                  {
+                    "label": "C",
+                    "text": "3"
+                  }
+                ],
+                "points": 0.5,
+                "cognitiveLevel": "nhan_biet",
+                "topic": "Phép trừ trong phạm vi 10",
+                "correctAnswer": "A",
+                "solution": "5 - 3 = 2.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_7_4fe6149385fd",
+                "order": 7,
+                "displayNumber": "Câu 7",
+                "type": "multiple_choice",
+                "prompt": "Kết quả của phép tính 3 + 3 – 1 là:",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "6"
+                  },
+                  {
+                    "label": "B",
+                    "text": "5"
+                  },
+                  {
+                    "label": "C",
+                    "text": "2"
+                  }
+                ],
+                "points": 1,
+                "cognitiveLevel": "thong_hieu",
+                "topic": "Tính giá trị biểu thức",
+                "correctAnswer": "B",
+                "solution": "Thực hiện từ trái sang phải: 3 + 3 = 6, sau đó lấy 6 - 1 = 5.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_8_37b9027fdeb6",
+                "order": 8,
+                "displayNumber": "Câu 8",
+                "type": "multiple_choice",
+                "prompt": "Đâu là khối lập phương?",
+                "visualNote": "Hình A là khối hộp chữ nhật, hình B là khối lập phương.",
+                "points": 1,
+                "cognitiveLevel": "nhan_biet",
+                "topic": "Hình học",
+                "correctAnswer": "B",
+                "solution": "Khối lập phương có các mặt đều là hình vuông, tương ứng với hình B.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q1_9_6e55fb007f90",
+                "order": 9,
+                "displayNumber": "Câu 9",
+                "type": "multiple_choice",
+                "prompt": "Chọn hình thích hợp điền vào dấu ?",
+                "visualNote": "Dãy hình lặp lại theo chu kì: Tam giác, Hình chữ nhật, Hình tròn, Tam giác, Hình chữ nhật, Hình tròn, ?, Hình chữ nhật, Hình tròn. Vị trí dấu '?' là hình Tam giác.",
+                "points": 1,
+                "cognitiveLevel": "van_dung",
+                "topic": "Quy luật",
+                "correctAnswer": "A",
+                "solution": "Quy luật lặp lại gồm 3 hình: Tam giác - Hình chữ nhật - Hình tròn. Vị trí dấu '?' ứng với hình Tam giác.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              }
+            ]
+          },
+          {
+            "id": "sec2_c2509f251720",
+            "title": "II. TỰ LUẬN",
+            "instructions": "Giải các bài toán sau:",
+            "questions": [
+              {
+                "id": "q2_1_321ad84a42cb",
+                "order": 10,
+                "displayNumber": "Câu 10",
+                "type": "fill_blank",
+                "prompt": "Tính.\n4 + 2 = ........\n8 - 3 = ........",
+                "points": 1,
+                "cognitiveLevel": "nhan_biet",
+                "topic": "Cộng trừ trong phạm vi 10",
+                "correctAnswer": "6 và 5",
+                "acceptableAnswers": [
+                  "6, 5",
+                  "6; 5"
+                ],
+                "solution": "4 + 2 = 6; 8 - 3 = 5.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q2_2_f88a89dbafa0",
+                "order": 11,
+                "displayNumber": "Câu 11",
+                "type": "fill_blank",
+                "prompt": "Tính\n6 + 3 - 4 = .......\n8 - 2 – 2 = .......",
+                "points": 1,
+                "cognitiveLevel": "thong_hieu",
+                "topic": "Biểu thức hai dấu phép tính",
+                "correctAnswer": "5 và 4",
+                "acceptableAnswers": [
+                  "5, 4",
+                  "5; 4"
+                ],
+                "solution": "6 + 3 - 4 = 9 - 4 = 5. \n8 - 2 - 2 = 6 - 2 = 4.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              },
+              {
+                "id": "q2_3_1a13d29df544",
+                "order": 12,
+                "displayNumber": "Câu 12",
+                "type": "essay",
+                "prompt": "Viết phép tính thích hợp với hình vẽ.",
+                "visualNote": "Hình vẽ gồm một nhóm có 4 con ếch và một nhóm có 3 con ếch gộp lại trong hình bầu dục có vạch chia, bên cạnh là khung trống 5 ô để viết phép tính.",
+                "points": 1,
+                "cognitiveLevel": "thong_hieu",
+                "topic": "Giải toán có lời văn / Phép cộng qua hình vẽ",
+                "correctAnswer": "4 + 3 = 7",
+                "acceptableAnswers": [
+                  "4+3=7"
+                ],
+                "solution": "Nhóm bên trái có 4 con ếch, nhóm bên phải có 3 con ếch. Phép tính thích hợp là: 4 + 3 = 7.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 5
+              },
+              {
+                "id": "q2_4_70390702eba6",
+                "order": 13,
+                "displayNumber": "Câu 13",
+                "type": "fill_blank",
+                "prompt": "Số?",
+                "visualNote": "Tháp số gồm các ô xếp chồng: đỉnh có 1 ô, hàng thứ hai có 2 ô, hàng thứ ba có 3 ô (chứa số 2 và 2), hàng đáy có 4 ô (chứa số 1, 1, 1, 1).",
+                "points": 1,
+                "cognitiveLevel": "van_dung",
+                "topic": "Cấu tạo số / Tháp số",
+                "correctAnswer": "Hàng 2: 4, 4. Đỉnh: 8.",
+                "acceptableAnswers": [
+                  "4, 4, 8",
+                  "4; 4; 8"
+                ],
+                "solution": "Hàng đáy từ trái qua: 1+1=2, 1+1=2, 1+1=2 (đề đã cho sẵn số 2 và 2 ở hàng 3).\nHàng thứ hai: 2 + 2 = 4 và 2 + 2 = 4.\nĐỉnh tháp: 4 + 4 = 8.",
+                "needsReview": false,
+                "verifiedByTeacher": false,
+                "answerLines": 2
+              }
+            ]
+          }
+        ],
+        "matrix": {
+          "subject": "Toán",
+          "grade": 1,
+          "textbookSet": "Kết nối tri thức với cuộc sống",
+          "semester": "Học kì 1",
+          "durationMinutes": 40,
+          "totalPoints": 10,
+          "totalQuestions": 13,
+          "topics": [
+            "Số học trong phạm vi 10",
+            "Phép cộng, phép trừ trong phạm vi 10",
+            "Hình học không gian",
+            "Quy luật hình vẽ",
+            "So sánh số",
+            "Đếm số lượng",
+            "Phép cộng trong phạm vi 10",
+            "Phép trừ trong phạm vi 10",
+            "Tính giá trị biểu thức",
+            "Hình học",
+            "Quy luật",
+            "Cộng trừ trong phạm vi 10",
+            "Biểu thức hai dấu phép tính",
+            "Giải toán có lời văn / Phép cộng qua hình vẽ",
+            "Cấu tạo số / Tháp số"
+          ],
+          "questionTypes": [
+            "Trắc nghiệm nhiều lựa chọn",
+            "Điền khuyết",
+            "Đúng / Sai",
+            "Tự luận / Giải toán"
+          ],
+          "cognitiveBreakdown": {
+            "nhan_biet": {
+              "count": 7,
+              "percent": 54
+            },
+            "thong_hieu": {
+              "count": 4,
+              "percent": 31
+            },
+            "van_dung": {
+              "count": 2,
+              "percent": 15
+            }
+          }
+        },
+        "approvedByTeacher": false,
+        "hasAnswerKey": true,
+        "hasGradingGuide": false,
+        "createdAt": "2026-12-17T03:24:38.164Z",
+        "updatedAt": "2026-12-17T03:24:38.164Z",
+        "sourceFileName": "PHIẾU 6 n h.pdf",
+        "qualityNotes": [
+          "Đề rõ ràng, có hình ảnh minh họa cho các câu hỏi nhận biết và tư duy."
+        ],
+        "parentSourceId": "pdf_72fb79329c19"
+      },
+      "status": "analyzed"
+    }
+  ],
+  "exams": [
+    {
+      "id": "exam_6ad535034d68",
+      "title": "Phiếu bài tập số 6 – Môn Toán lớp 1 (kèm hình vẽ)",
+      "examCode": "Phiếu 6 - Mẫu",
+      "mode": "recreated",
+      "schoolName": "Trường Tiểu học Hoa Sen",
+      "subject": "Toán",
+      "grade": 1,
+      "textbookSet": "Kết nối tri thức với cuộc sống",
+      "semester": "Giữa học kỳ 1",
+      "schoolYear": "2026 - 2027",
+      "durationMinutes": 35,
+      "totalPoints": 10,
+      "generalInstructions": "Khoanh tròn vào chữ cái đặt trước câu trả lời đúng và hoàn thành phần tự luận.",
+      "sections": [
+        {
+          "id": "p6_sec1",
+          "title": "I. TRẮC NGHIỆM (6,5 điểm)",
+          "questions": [
+            {
+              "id": "p6_q1",
+              "order": 1,
+              "displayNumber": "Câu 1",
+              "type": "multiple_choice",
+              "prompt": "Số bé nhất là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "6"
+                },
+                {
+                  "label": "B",
+                  "text": "4"
+                },
+                {
+                  "label": "C",
+                  "text": "7"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh các số trong phạm vi 10",
+              "correctAnswer": "B",
+              "solution": "Trong ba số 6, 4, 7 thì số 4 là số bé nhất. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 0,5 điểm."
+            },
+            {
+              "id": "p6_q2",
+              "order": 2,
+              "displayNumber": "Câu 2",
+              "type": "multiple_choice",
+              "prompt": "Điền dấu >, <, = thích hợp: 8 .... 5",
+              "options": [
+                {
+                  "label": "A",
+                  "text": ">"
+                },
+                {
+                  "label": "B",
+                  "text": "<"
+                },
+                {
+                  "label": "C",
+                  "text": "="
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh các số trong phạm vi 10",
+              "correctAnswer": "A",
+              "solution": "Vì 8 lớn hơn 5 nên điền dấu >. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 0,5 điểm."
+            },
+            {
+              "id": "p6_q3",
+              "order": 3,
+              "displayNumber": "Câu 3",
+              "type": "short_answer",
+              "prompt": "Số? (Đếm số bút chì ở mỗi ô rồi viết số thích hợp vào ô trống)",
+              "visualNote": "Hai khung hình: khung trái có 8 cây bút chì, khung phải có 6 cây bút chì, mỗi khung có mũi tên chỉ xuống ô trống.",
+              "visualSpec": {
+                "kind": "counting_groups",
+                "dividerStyle": "box",
+                "showArrowBoxes": true,
+                "groups": [
+                  {
+                    "item": "pencil",
+                    "count": 8
+                  },
+                  {
+                    "item": "pencil",
+                    "count": 6
+                  }
+                ]
+              },
+              "points": 1,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Đếm số lượng trong phạm vi 10",
+              "correctAnswer": "8 ; 6",
+              "acceptableAnswers": [
+                "8, 6",
+                "8 và 6",
+                "8 6",
+                "8;6"
+              ],
+              "solution": "Khung bên trái có 8 cây bút chì. Khung bên phải có 6 cây bút chì.",
+              "gradingGuide": "Điền đúng mỗi ô được 0,5 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p6_q4",
+              "order": 4,
+              "displayNumber": "Câu 4",
+              "type": "short_answer",
+              "prompt": "Đúng ghi Đ, sai ghi S vào ô trống:\n   4 < 5 [  ]          7 > 9 [  ]",
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số",
+              "correctAnswer": "Đ ; S",
+              "acceptableAnswers": [
+                "Đ, S",
+                "Đ S",
+                "Đ;S"
+              ],
+              "solution": "4 < 5 là đúng (ghi Đ); 7 > 9 là sai vì 7 < 9 (ghi S).",
+              "gradingGuide": "Điền đúng mỗi ý được 0,25 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p6_q5",
+              "order": 5,
+              "displayNumber": "Câu 5",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 5 + 4 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "1"
+                },
+                {
+                  "label": "B",
+                  "text": "9"
+                },
+                {
+                  "label": "C",
+                  "text": "8"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép cộng trong phạm vi 10",
+              "correctAnswer": "B",
+              "solution": "5 + 4 = 9. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 0,5 điểm."
+            },
+            {
+              "id": "p6_q6",
+              "order": 6,
+              "displayNumber": "Câu 6",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 5 - 3 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "2"
+                },
+                {
+                  "label": "B",
+                  "text": "8"
+                },
+                {
+                  "label": "C",
+                  "text": "3"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép trừ trong phạm vi 10",
+              "correctAnswer": "A",
+              "solution": "5 - 3 = 2. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 0,5 điểm."
+            },
+            {
+              "id": "p6_q7",
+              "order": 7,
+              "displayNumber": "Câu 7",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 3 + 3 - 1 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "6"
+                },
+                {
+                  "label": "B",
+                  "text": "5"
+                },
+                {
+                  "label": "C",
+                  "text": "2"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Tính giá trị biểu thức cộng trừ",
+              "correctAnswer": "B",
+              "solution": "3 + 3 = 6; 6 - 1 = 5. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 1,0 điểm."
+            },
+            {
+              "id": "p6_q8",
+              "order": 8,
+              "displayNumber": "Câu 8",
+              "type": "multiple_choice",
+              "prompt": "Đâu là khối lập phương?",
+              "visualNote": "Hình A là khối hộp chữ nhật nằm ngang; Hình B là khối lập phương có 6 mặt vuông bằng nhau.",
+              "visualSpec": {
+                "kind": "shape_gallery",
+                "galleryItems": [
+                  {
+                    "label": "A",
+                    "shape": "cuboid",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "label": "B",
+                    "shape": "cube",
+                    "color": "#FFFFFF"
+                  }
+                ]
+              },
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Hình A"
+                },
+                {
+                  "label": "B",
+                  "text": "Hình B"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Khối lập phương, khối hộp chữ nhật",
+              "correctAnswer": "B",
+              "solution": "Hình B có các mặt đều là hình vuông bằng nhau nên là khối lập phương. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 1,0 điểm."
+            },
+            {
+              "id": "p6_q9",
+              "order": 9,
+              "displayNumber": "Câu 9",
+              "type": "multiple_choice",
+              "prompt": "Chọn hình thích hợp điền vào dấu ?:",
+              "visualNote": "Dãy quy luật lặp lại: Tam giác – Chữ nhật – Tròn – Tam giác – Chữ nhật – Tròn – ? – Chữ nhật – Tròn.",
+              "visualSpec": {
+                "kind": "shape_sequence",
+                "sequence": [
+                  {
+                    "shape": "triangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "shape": "rectangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "shape": "circle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "shape": "triangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "shape": "rectangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "shape": "circle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "shape": "question"
+                  },
+                  {
+                    "shape": "rectangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "shape": "circle",
+                    "color": "#FFFFFF"
+                  }
+                ],
+                "optionShapes": [
+                  {
+                    "label": "A",
+                    "shape": "triangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "label": "B",
+                    "shape": "rectangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "label": "C",
+                    "shape": "circle",
+                    "color": "#FFFFFF"
+                  }
+                ]
+              },
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Hình tam giác"
+                },
+                {
+                  "label": "B",
+                  "text": "Hình chữ nhật"
+                },
+                {
+                  "label": "C",
+                  "text": "Hình tròn"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Quy luật hình học",
+              "correctAnswer": "A",
+              "solution": "Quy luật lặp lại bộ 3 hình: Tam giác → Chữ nhật → Tròn. Trước hình chữ nhật là hình tam giác. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 1,0 điểm."
+            }
+          ]
+        },
+        {
+          "id": "p6_sec2",
+          "title": "II. TỰ LUẬN (3,5 điểm)",
+          "questions": [
+            {
+              "id": "p6_q10",
+              "order": 10,
+              "displayNumber": "Câu 10",
+              "type": "short_answer",
+              "prompt": "Tính:\n   4 + 2 = ........          8 - 3 = ........",
+              "points": 0.75,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Cộng trừ phạm vi 10",
+              "correctAnswer": "6 ; 5",
+              "acceptableAnswers": [
+                "6, 5",
+                "6 và 5",
+                "6 5"
+              ],
+              "solution": "4 + 2 = 6; 8 - 3 = 5.",
+              "gradingGuide": "Đúng cả 2 phép tính được 0,75 điểm.",
+              "answerLines": 2
+            },
+            {
+              "id": "p6_q11",
+              "order": 11,
+              "displayNumber": "Câu 11",
+              "type": "short_answer",
+              "prompt": "Tính:\n   6 + 3 - 4 = .......          8 - 2 - 2 = .......",
+              "points": 0.75,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Tính biểu thức hai phép tính",
+              "correctAnswer": "5 ; 4",
+              "acceptableAnswers": [
+                "5, 4",
+                "5 và 4",
+                "5 4"
+              ],
+              "solution": "6 + 3 - 4 = 9 - 4 = 5; 8 - 2 - 2 = 6 - 2 = 4.",
+              "gradingGuide": "Đúng cả 2 phép tính được 0,75 điểm.",
+              "answerLines": 2
+            },
+            {
+              "id": "p6_q12",
+              "order": 12,
+              "displayNumber": "Câu 12",
+              "type": "short_answer",
+              "prompt": "Viết phép tính thích hợp với hình vẽ:",
+              "visualNote": "Hình bầu dục nét đứt chia hai phần: bên trái có 3 chú ếch, bên phải có 3 chú ếch; bên cạnh có 5 ô trống để viết phép tính.",
+              "visualSpec": {
+                "kind": "counting_groups",
+                "dividerStyle": "dashed_oval",
+                "groups": [
+                  {
+                    "item": "frog",
+                    "count": 3
+                  },
+                  {
+                    "item": "frog",
+                    "count": 3
+                  }
+                ],
+                "equationBoxes": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Viết phép tính theo tranh",
+              "correctAnswer": "3 + 3 = 6",
+              "acceptableAnswers": [
+                "3+3=6",
+                "6 - 3 = 3",
+                "6-3=3"
+              ],
+              "solution": "Bên trái có 3 chú ếch, bên phải có 3 chú ếch. Có tất cả: 3 + 3 = 6 (chú ếch).",
+              "gradingGuide": "Viết đúng phép tính 3 + 3 = 6 được 1,0 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p6_q13",
+              "order": 13,
+              "displayNumber": "Câu 13",
+              "type": "essay",
+              "prompt": "Số? (Điền số thích hợp vào các ô trống trên tháp số, biết mỗi ô bằng tổng hai ô đứng ngay dưới nó)",
+              "visualNote": "Tháp số 4 tầng: hàng đáy 1, 1, 1, 1; hàng 2 có 2, 2 và 1 ô trống; hàng 3 có 2 ô trống; đỉnh có 1 ô trống.",
+              "visualSpec": {
+                "kind": "number_pyramid",
+                "pyramidRows": [
+                  [
+                    ""
+                  ],
+                  [
+                    "",
+                    ""
+                  ],
+                  [
+                    "2",
+                    "2",
+                    ""
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Tư duy tháp số cộng",
+              "correctAnswer": "Hàng 2: 2 | Hàng 3: 4, 4 | Đỉnh: 8",
+              "solution": "Hàng 2 ô cuối: 1 + 1 = 2. Hàng 3: 2 + 2 = 4 và 2 + 2 = 4. Đỉnh tháp: 4 + 4 = 8.",
+              "gradingGuide": "Điền đúng mỗi ô trống được 0,25 điểm (đủ 4 ô được 1,0 điểm).",
+              "answerLines": 2
+            }
+          ]
+        }
+      ],
+      "matrix": {
+        "subject": "Toán",
+        "grade": 1,
+        "textbookSet": "Kết nối tri thức với cuộc sống",
+        "semester": "Giữa học kỳ 1",
+        "durationMinutes": 35,
+        "totalPoints": 10,
+        "totalQuestions": 13,
+        "topics": [
+          "So sánh các số trong phạm vi 10",
+          "Đếm số lượng trong phạm vi 10",
+          "So sánh số",
+          "Phép cộng trong phạm vi 10",
+          "Phép trừ trong phạm vi 10",
+          "Tính giá trị biểu thức cộng trừ",
+          "Khối lập phương, khối hộp chữ nhật",
+          "Quy luật hình học",
+          "Cộng trừ phạm vi 10",
+          "Tính biểu thức hai phép tính",
+          "Viết phép tính theo tranh",
+          "Tư duy tháp số cộng"
+        ],
+        "questionTypes": [
+          "Trắc nghiệm nhiều lựa chọn",
+          "Trả lời ngắn",
+          "Tự luận / Giải toán"
+        ],
+        "cognitiveBreakdown": {
+          "nhan_biet": {
+            "count": 8,
+            "percent": 62
+          },
+          "thong_hieu": {
+            "count": 3,
+            "percent": 23
+          },
+          "van_dung": {
+            "count": 2,
+            "percent": 15
+          }
+        }
+      },
+      "approvedByTeacher": false,
+      "hasAnswerKey": true,
+      "hasGradingGuide": true,
+      "createdAt": "2026-12-17T03:50:11.381Z",
+      "updatedAt": "2026-12-17T03:50:11.381Z",
+      "sourceFileName": "PHIẾU 6 (Toán 1).pdf",
+      "qualityNotes": [
+        "Số hóa nguyên bản từ Phiếu 6 Toán lớp 1 với đầy đủ hình vẽ bút chì, khối lập phương, dãy quy luật hình, tranh đàn ếch và tháp số."
+      ]
+    },
+    {
+      "id": "exam_8a748b04c5fe",
+      "title": "Phiếu bài tập số 9 – Môn Toán lớp 1 (kèm hình vẽ)",
+      "examCode": "Phiếu 9 - Mẫu",
+      "mode": "recreated",
+      "schoolName": "Trường Tiểu học Hoa Sen",
+      "subject": "Toán",
+      "grade": 1,
+      "textbookSet": "Kết nối tri thức với cuộc sống",
+      "semester": "Giữa học kỳ 1",
+      "schoolYear": "2026 - 2027",
+      "durationMinutes": 35,
+      "totalPoints": 10,
+      "generalInstructions": "Khoanh vào đáp án đúng và hoàn thành các bài tập sau.",
+      "sections": [
+        {
+          "id": "p9_sec1",
+          "title": "I. TRẮC NGHIỆM (6,0 điểm)",
+          "questions": [
+            {
+              "id": "p9_q1",
+              "order": 1,
+              "displayNumber": "Câu 1",
+              "type": "multiple_choice",
+              "prompt": "Số lớn nhất có một chữ số là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "0"
+                },
+                {
+                  "label": "B",
+                  "text": "9"
+                },
+                {
+                  "label": "C",
+                  "text": "10"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Các số có một chữ số",
+              "correctAnswer": "B",
+              "solution": "Các số có một chữ số là 0, 1, 2, ..., 9. Vậy số lớn nhất có một chữ số là 9. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 0,5 điểm."
+            },
+            {
+              "id": "p9_q2",
+              "order": 2,
+              "displayNumber": "Câu 2",
+              "type": "multiple_choice",
+              "prompt": "Các số bé hơn 7 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "2, 4, 1"
+                },
+                {
+                  "label": "B",
+                  "text": "4, 9, 6"
+                },
+                {
+                  "label": "C",
+                  "text": "8, 7, 5"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số",
+              "correctAnswer": "A",
+              "solution": "Cả ba số 2, 4, 1 đều bé hơn 7. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 0,5 điểm."
+            },
+            {
+              "id": "p9_q3",
+              "order": 3,
+              "displayNumber": "Câu 3",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 9 - 4 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "2"
+                },
+                {
+                  "label": "B",
+                  "text": "4"
+                },
+                {
+                  "label": "C",
+                  "text": "5"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép trừ phạm vi 10",
+              "correctAnswer": "C",
+              "solution": "9 - 4 = 5. Chọn C.",
+              "gradingGuide": "Khoanh đúng C được 0,5 điểm."
+            },
+            {
+              "id": "p9_q4",
+              "order": 4,
+              "displayNumber": "Câu 4",
+              "type": "multiple_choice",
+              "prompt": "Dấu thích hợp điền vào chỗ chấm: 6 .... 2 = 8 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "+"
+                },
+                {
+                  "label": "B",
+                  "text": "-"
+                },
+                {
+                  "label": "C",
+                  "text": "="
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép cộng",
+              "correctAnswer": "A",
+              "solution": "6 + 2 = 8 nên điền dấu +. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 0,5 điểm."
+            },
+            {
+              "id": "p9_q5",
+              "order": 5,
+              "displayNumber": "Câu 5",
+              "type": "multiple_choice",
+              "prompt": "Số thích hợp điền vào chỗ chấm: ..... + 3 = 7 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "2"
+                },
+                {
+                  "label": "B",
+                  "text": "3"
+                },
+                {
+                  "label": "C",
+                  "text": "4"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Tìm thành phần phép cộng",
+              "correctAnswer": "C",
+              "solution": "4 + 3 = 7 nên số cần điền là 4. Chọn C.",
+              "gradingGuide": "Khoanh đúng C được 0,5 điểm."
+            },
+            {
+              "id": "p9_q6",
+              "order": 6,
+              "displayNumber": "Câu 6",
+              "type": "multiple_choice",
+              "prompt": "Hình dưới đây có bao nhiêu hình vuông?",
+              "visualNote": "Hình vuông lớn được chia thành 4 hình vuông nhỏ bằng 1 đường ngang và 1 đường dọc (lưới 2×2).",
+              "visualSpec": {
+                "kind": "square_grid",
+                "gridRows": 2,
+                "gridCols": 2
+              },
+              "options": [
+                {
+                  "label": "A",
+                  "text": "4"
+                },
+                {
+                  "label": "B",
+                  "text": "5"
+                },
+                {
+                  "label": "C",
+                  "text": "6"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Đếm hình vuông",
+              "correctAnswer": "B",
+              "solution": "Có 4 hình vuông nhỏ và 1 hình vuông lớn bao ngoài. Tổng cộng: 4 + 1 = 5 hình vuông. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 1,0 điểm."
+            },
+            {
+              "id": "p9_q7",
+              "order": 7,
+              "displayNumber": "Câu 7",
+              "type": "multiple_choice",
+              "prompt": "Số thích hợp điền vào chỗ chấm: 9 - 2 > ..... là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "8"
+                },
+                {
+                  "label": "B",
+                  "text": "7"
+                },
+                {
+                  "label": "C",
+                  "text": "5"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "So sánh biểu thức",
+              "correctAnswer": "C",
+              "solution": "Ta có 9 - 2 = 7. Vì 7 > 5 nên chọn C.",
+              "gradingGuide": "Khoanh đúng C được 0,5 điểm."
+            },
+            {
+              "id": "p9_q8",
+              "order": 8,
+              "displayNumber": "Câu 8",
+              "type": "multiple_choice",
+              "prompt": "Hình thích hợp đặt vào dấu chấm hỏi là hình nào?",
+              "visualNote": "Dãy quy luật màu: Tròn hồng – Tam giác xanh lá – Vuông tím – Khối lập phương xanh dương – Khối lập phương xanh dương – Tròn hồng – Tam giác xanh lá – Vuông tím – ? – Khối lập phương xanh dương.",
+              "visualSpec": {
+                "kind": "shape_sequence",
+                "sequence": [
+                  {
+                    "shape": "circle",
+                    "color": "#F9A8D4"
+                  },
+                  {
+                    "shape": "triangle",
+                    "color": "#22C55E"
+                  },
+                  {
+                    "shape": "square",
+                    "color": "#A855F7"
+                  },
+                  {
+                    "shape": "cube",
+                    "color": "#22D3EE"
+                  },
+                  {
+                    "shape": "cube",
+                    "color": "#22D3EE"
+                  },
+                  {
+                    "shape": "circle",
+                    "color": "#F9A8D4"
+                  },
+                  {
+                    "shape": "triangle",
+                    "color": "#22C55E"
+                  },
+                  {
+                    "shape": "square",
+                    "color": "#A855F7"
+                  },
+                  {
+                    "shape": "question"
+                  },
+                  {
+                    "shape": "cube",
+                    "color": "#22D3EE"
+                  }
+                ],
+                "optionShapes": [
+                  {
+                    "label": "A",
+                    "shape": "cube",
+                    "color": "#22D3EE"
+                  },
+                  {
+                    "label": "B",
+                    "shape": "square",
+                    "color": "#A855F7"
+                  },
+                  {
+                    "label": "C",
+                    "shape": "circle",
+                    "color": "#F9A8D4"
+                  }
+                ]
+              },
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Khối lập phương xanh dương"
+                },
+                {
+                  "label": "B",
+                  "text": "Hình vuông tím"
+                },
+                {
+                  "label": "C",
+                  "text": "Hình tròn hồng"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Quy luật hình học",
+              "correctAnswer": "A",
+              "solution": "Chu kỳ 5 hình: Tròn → Tam giác → Vuông → Khối lập phương → Khối lập phương. Sau hình vuông tím là khối lập phương xanh dương. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 1,0 điểm."
+            },
+            {
+              "id": "p9_q9",
+              "order": 9,
+              "displayNumber": "Câu 9",
+              "type": "multiple_choice",
+              "prompt": "Số thích hợp điền vào chỗ chấm trong bảng là:",
+              "tableData": {
+                "headers": [
+                  "2",
+                  "4",
+                  "?",
+                  "8",
+                  "?"
+                ],
+                "rows": [
+                  [
+                    "Số chẵn tăng dần thêm 2",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ]
+                ]
+              },
+              "options": [
+                {
+                  "label": "A",
+                  "text": "5, 7"
+                },
+                {
+                  "label": "B",
+                  "text": "6, 10"
+                },
+                {
+                  "label": "C",
+                  "text": "8, 10"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Dãy số theo quy luật",
+              "correctAnswer": "B",
+              "solution": "Dãy số đếm thêm 2: 2, 4, 6, 8, 10. Vậy hai số cần điền là 6 và 10. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 1,0 điểm."
+            }
+          ]
+        },
+        {
+          "id": "p9_sec2",
+          "title": "II. TỰ LUẬN (4,0 điểm)",
+          "questions": [
+            {
+              "id": "p9_q10",
+              "order": 10,
+              "displayNumber": "Câu 10",
+              "type": "short_answer",
+              "prompt": "Số?\n   3 + ..... = 7          8 - ..... = 4",
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Tìm số chưa biết",
+              "correctAnswer": "4 ; 4",
+              "acceptableAnswers": [
+                "4, 4",
+                "4 và 4",
+                "4 4"
+              ],
+              "solution": "3 + 4 = 7; 8 - 4 = 4.",
+              "gradingGuide": "Đúng mỗi phép tính được 0,5 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p9_q11",
+              "order": 11,
+              "displayNumber": "Câu 11",
+              "type": "short_answer",
+              "prompt": "Tính:\n   2 + 2 + 5 = ........          6 - 2 + 4 = ........",
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Tính biểu thức",
+              "correctAnswer": "9 ; 8",
+              "acceptableAnswers": [
+                "9, 8",
+                "9 và 8",
+                "9 8"
+              ],
+              "solution": "2 + 2 + 5 = 4 + 5 = 9; 6 - 2 + 4 = 4 + 4 = 8.",
+              "gradingGuide": "Đúng mỗi phép tính được 0,5 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p9_q12",
+              "order": 12,
+              "displayNumber": "Câu 12",
+              "type": "short_answer",
+              "prompt": "Viết phép tính thích hợp theo tranh:",
+              "visualNote": "Trên cành có 4 chú chim và 2 chú chim đang bay đi/bay tới; phía dưới có 5 ô trống viết phép tính.",
+              "visualSpec": {
+                "kind": "counting_groups",
+                "dividerStyle": "scene",
+                "groups": [
+                  {
+                    "item": "bird",
+                    "count": 2,
+                    "label": "Bay đi / Bay tới"
+                  },
+                  {
+                    "item": "bird",
+                    "count": 4,
+                    "label": "Đậu trên cành"
+                  }
+                ],
+                "equationBoxes": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Viết phép tính theo tranh",
+              "correctAnswer": "6 - 2 = 4",
+              "acceptableAnswers": [
+                "6-2=4",
+                "4 + 2 = 6",
+                "4+2=6"
+              ],
+              "solution": "Có 6 chú chim, 2 chú chim bay đi, trên cành còn lại: 6 - 2 = 4 (chú chim) (hoặc 4 + 2 = 6).",
+              "gradingGuide": "Viết đúng phép tính 6 - 2 = 4 hoặc 4 + 2 = 6 đều đạt 1,0 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p9_q13",
+              "order": 13,
+              "displayNumber": "Câu 13",
+              "type": "short_answer",
+              "prompt": "Viết phép tính thích hợp theo tranh (3 nhóm bạn nhỏ đang chơi trên bãi cỏ):",
+              "visualNote": "Ba nhóm học sinh chơi trên bãi cỏ: nhóm 1 có 4 bạn, nhóm 2 có 3 bạn, nhóm 3 có 2 bạn; phía dưới có ô phép tính ☐ + ☐ + ☐ = ☐.",
+              "visualSpec": {
+                "kind": "counting_groups",
+                "dividerStyle": "scene",
+                "groups": [
+                  {
+                    "item": "child",
+                    "count": 4,
+                    "label": "Nhóm 1",
+                    "color": "#EF4444"
+                  },
+                  {
+                    "item": "child",
+                    "count": 3,
+                    "label": "Nhóm 2",
+                    "color": "#3B82F6"
+                  },
+                  {
+                    "item": "child",
+                    "count": 2,
+                    "label": "Nhóm 3",
+                    "color": "#EC4899"
+                  }
+                ],
+                "equationBoxes": [
+                  "",
+                  "+",
+                  "",
+                  "+",
+                  "",
+                  "=",
+                  ""
+                ]
+              },
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Phép cộng ba số theo tranh",
+              "correctAnswer": "4 + 3 + 2 = 9",
+              "acceptableAnswers": [
+                "4+3+2=9"
+              ],
+              "solution": "Tổng số bạn nhỏ đang chơi là: 4 + 3 + 2 = 9 (bạn).",
+              "gradingGuide": "Viết đúng phép tính 4 + 3 + 2 = 9 được 1,0 điểm.",
+              "answerLines": 1
+            }
+          ]
+        }
+      ],
+      "matrix": {
+        "subject": "Toán",
+        "grade": 1,
+        "textbookSet": "Kết nối tri thức với cuộc sống",
+        "semester": "Giữa học kỳ 1",
+        "durationMinutes": 35,
+        "totalPoints": 10,
+        "totalQuestions": 13,
+        "topics": [
+          "Các số có một chữ số",
+          "So sánh số",
+          "Phép trừ phạm vi 10",
+          "Phép cộng",
+          "Tìm thành phần phép cộng",
+          "Đếm hình vuông",
+          "So sánh biểu thức",
+          "Quy luật hình học",
+          "Dãy số theo quy luật",
+          "Tìm số chưa biết",
+          "Tính biểu thức",
+          "Viết phép tính theo tranh",
+          "Phép cộng ba số theo tranh"
+        ],
+        "questionTypes": [
+          "Trắc nghiệm nhiều lựa chọn",
+          "Trả lời ngắn"
+        ],
+        "cognitiveBreakdown": {
+          "nhan_biet": {
+            "count": 4,
+            "percent": 31
+          },
+          "thong_hieu": {
+            "count": 6,
+            "percent": 46
+          },
+          "van_dung": {
+            "count": 3,
+            "percent": 23
+          }
+        }
+      },
+      "approvedByTeacher": false,
+      "hasAnswerKey": true,
+      "hasGradingGuide": true,
+      "createdAt": "2026-12-17T03:50:11.382Z",
+      "updatedAt": "2026-12-17T03:50:11.382Z",
+      "sourceFileName": "PHIẾU 9 (Toán 1).pdf",
+      "qualityNotes": [
+        "Số hóa nguyên bản từ Phiếu 9 Toán lớp 1 kèm lưới đếm hình vuông 2×2, dãy hình khối màu sắc, tranh đàn chim và nhóm bạn nhỏ chơi trên bãi cỏ."
+      ]
+    },
+    {
+      "id": "exam_de21bd62190c",
+      "title": "Phiếu bài tập số 11 – Môn Toán lớp 1 (kèm hình vẽ)",
+      "examCode": "Phiếu 11 - Mẫu",
+      "mode": "recreated",
+      "schoolName": "Trường Tiểu học Hoa Sen",
+      "subject": "Toán",
+      "grade": 1,
+      "textbookSet": "Kết nối tri thức với cuộc sống",
+      "semester": "Cuối học kỳ 1",
+      "schoolYear": "2026 - 2027",
+      "durationMinutes": 35,
+      "totalPoints": 10,
+      "generalInstructions": "Khoanh tròn vào chữ cái trước câu trả lời đúng và làm các bài tập tự luận.",
+      "sections": [
+        {
+          "id": "p11t_sec1",
+          "title": "I. TRẮC NGHIỆM (6,0 điểm)",
+          "questions": [
+            {
+              "id": "p11t_q1",
+              "order": 1,
+              "displayNumber": "Câu 1",
+              "type": "multiple_choice",
+              "prompt": "Số 5 lớn hơn số nào trong các số sau?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "9"
+                },
+                {
+                  "label": "B",
+                  "text": "2"
+                },
+                {
+                  "label": "C",
+                  "text": "5"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số phạm vi 10",
+              "correctAnswer": "B",
+              "solution": "5 > 2. Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 0,5 điểm."
+            },
+            {
+              "id": "p11t_q2",
+              "order": 2,
+              "displayNumber": "Câu 2",
+              "type": "multiple_choice",
+              "prompt": "Số 7 bé hơn số nào sau đây?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "8"
+                },
+                {
+                  "label": "B",
+                  "text": "7"
+                },
+                {
+                  "label": "C",
+                  "text": "6"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số",
+              "correctAnswer": "A",
+              "solution": "7 < 8. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 0,5 điểm."
+            },
+            {
+              "id": "p11t_q3",
+              "order": 3,
+              "displayNumber": "Câu 3",
+              "type": "multiple_choice",
+              "prompt": "Chọn số thích hợp điền vào chỗ chấm: ..... > 7",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "7"
+                },
+                {
+                  "label": "B",
+                  "text": "6"
+                },
+                {
+                  "label": "C",
+                  "text": "9"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số",
+              "correctAnswer": "C",
+              "solution": "9 > 7. Chọn C.",
+              "gradingGuide": "Khoanh đúng C được 0,5 điểm."
+            },
+            {
+              "id": "p11t_q4",
+              "order": 4,
+              "displayNumber": "Câu 4",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 8 + 2 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "10"
+                },
+                {
+                  "label": "B",
+                  "text": "6"
+                },
+                {
+                  "label": "C",
+                  "text": "9"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép cộng trong phạm vi 10",
+              "correctAnswer": "A",
+              "solution": "8 + 2 = 10. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 0,5 điểm."
+            },
+            {
+              "id": "p11t_q5",
+              "order": 5,
+              "displayNumber": "Câu 5",
+              "type": "short_answer",
+              "prompt": "Đúng ghi Đ, sai ghi S:\n   4 + 6 = 10 [  ]          8 + 2 = 6 [  ]",
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép cộng phạm vi 10",
+              "correctAnswer": "Đ ; S",
+              "acceptableAnswers": [
+                "Đ, S",
+                "Đ S",
+                "Đ;S"
+              ],
+              "solution": "4 + 6 = 10 đúng (Đ); 8 + 2 = 10 nên ghi 6 là sai (S).",
+              "gradingGuide": "Đúng mỗi ô được 0,25 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p11t_q6",
+              "order": 6,
+              "displayNumber": "Câu 6",
+              "type": "multiple_choice",
+              "prompt": "Số thích hợp điền vào chỗ chấm: 6 - ...... = 3 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "3"
+                },
+                {
+                  "label": "B",
+                  "text": "8"
+                },
+                {
+                  "label": "C",
+                  "text": "9"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Phép trừ phạm vi 10",
+              "correctAnswer": "A",
+              "solution": "6 - 3 = 3. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 0,5 điểm."
+            },
+            {
+              "id": "p11t_q7",
+              "order": 7,
+              "displayNumber": "Câu 7",
+              "type": "multiple_choice",
+              "prompt": "Chọn đáp án đúng: ........ = 6 + 3",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "2 + 5 + 1"
+                },
+                {
+                  "label": "B",
+                  "text": "1 + 1"
+                },
+                {
+                  "label": "C",
+                  "text": "9 + 0"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Biểu thức bằng nhau",
+              "correctAnswer": "C",
+              "solution": "6 + 3 = 9 và 9 + 0 = 9. Chọn C.",
+              "gradingGuide": "Khoanh đúng C được 1,0 điểm."
+            },
+            {
+              "id": "p11t_q8",
+              "order": 8,
+              "displayNumber": "Câu 8",
+              "type": "multiple_choice",
+              "prompt": "Hình nào dưới đây là hình vuông?",
+              "visualNote": "Ba hình phẳng viền xanh: Hình 1 là hình chữ nhật, Hình 2 là hình vuông, Hình 3 là hình tam giác.",
+              "visualSpec": {
+                "kind": "shape_gallery",
+                "galleryItems": [
+                  {
+                    "label": "Hình 1",
+                    "shape": "rectangle",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "label": "Hình 2",
+                    "shape": "square",
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "label": "Hình 3",
+                    "shape": "triangle",
+                    "color": "#FFFFFF"
+                  }
+                ]
+              },
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Hình 1"
+                },
+                {
+                  "label": "B",
+                  "text": "Hình 3"
+                },
+                {
+                  "label": "C",
+                  "text": "Hình 2"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Nhận biết hình vuông, hình chữ nhật, hình tam giác",
+              "correctAnswer": "C",
+              "solution": "Hình 2 có 4 cạnh bằng nhau và 4 góc vuông nên là hình vuông. Chọn C.",
+              "gradingGuide": "Khoanh đúng C được 1,0 điểm."
+            },
+            {
+              "id": "p11t_q9",
+              "order": 9,
+              "displayNumber": "Câu 9",
+              "type": "multiple_choice",
+              "prompt": "Trong hình dưới đây có mấy hình vuông?",
+              "visualNote": "Hình vuông chia lưới 2×2 gồm 4 ô vuông nhỏ và 1 hình vuông lớn.",
+              "visualSpec": {
+                "kind": "square_grid",
+                "gridRows": 2,
+                "gridCols": 2
+              },
+              "options": [
+                {
+                  "label": "A",
+                  "text": "5"
+                },
+                {
+                  "label": "B",
+                  "text": "6"
+                },
+                {
+                  "label": "C",
+                  "text": "4"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Đếm hình vuông",
+              "correctAnswer": "A",
+              "solution": "Có 4 hình vuông nhỏ và 1 hình vuông lớn, tổng cộng 5 hình vuông. Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 1,0 điểm."
+            }
+          ]
+        },
+        {
+          "id": "p11t_sec2",
+          "title": "II. TỰ LUẬN (4,0 điểm)",
+          "questions": [
+            {
+              "id": "p11t_q10",
+              "order": 10,
+              "displayNumber": "Câu 10",
+              "type": "short_answer",
+              "prompt": "Điền dấu >, <, = vào chỗ chấm:\n   6 .... 8          7 .... 7\n   9 .... 7          5 .... 0",
+              "points": 1,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số",
+              "correctAnswer": "< ; = ; > ; >",
+              "acceptableAnswers": [
+                "<, =, >, >",
+                "< = > >"
+              ],
+              "solution": "6 < 8; 7 = 7; 9 > 7; 5 > 0.",
+              "gradingGuide": "Đúng mỗi phép so sánh được 0,25 điểm.",
+              "answerLines": 2
+            },
+            {
+              "id": "p11t_q11",
+              "order": 11,
+              "displayNumber": "Câu 11",
+              "type": "short_answer",
+              "prompt": "Điền dấu >, <, = ?\n   6 - 5 ...... 7 - 5          9 - 1 ...... 10 - 1",
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "So sánh hai biểu thức",
+              "correctAnswer": "< ; <",
+              "acceptableAnswers": [
+                "<, <",
+                "< <"
+              ],
+              "solution": "6 - 5 = 1 < 7 - 5 = 2; 9 - 1 = 8 < 10 - 1 = 9.",
+              "gradingGuide": "Đúng mỗi vế được 0,5 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p11t_q12",
+              "order": 12,
+              "displayNumber": "Câu 12",
+              "type": "short_answer",
+              "prompt": "Tính:\n   10 - 4 + 2 = ............          10 - 5 + 4 = ............",
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Tính biểu thức cộng trừ phạm vi 10",
+              "correctAnswer": "8 ; 9",
+              "acceptableAnswers": [
+                "8, 9",
+                "8 và 9",
+                "8 9"
+              ],
+              "solution": "10 - 4 + 2 = 6 + 2 = 8; 10 - 5 + 4 = 5 + 4 = 9.",
+              "gradingGuide": "Đúng mỗi phép tính được 0,5 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p11t_q13",
+              "order": 13,
+              "displayNumber": "Câu 13",
+              "type": "short_answer",
+              "prompt": "Viết phép tính thích hợp vào ô trống:",
+              "visualNote": "Khung hình chia đôi nét đứt: bên trái có 6 quả dứa, bên phải có 4 quả dứa; phía dưới có 5 ô trống viết phép tính.",
+              "visualSpec": {
+                "kind": "counting_groups",
+                "dividerStyle": "dashed_line",
+                "groups": [
+                  {
+                    "item": "pineapple",
+                    "count": 6
+                  },
+                  {
+                    "item": "pineapple",
+                    "count": 4
+                  }
+                ],
+                "equationBoxes": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Viết phép tính cộng theo tranh",
+              "correctAnswer": "6 + 4 = 10",
+              "acceptableAnswers": [
+                "6+4=10",
+                "4 + 6 = 10",
+                "4+6=10"
+              ],
+              "solution": "Bên trái có 6 quả dứa, bên phải có 4 quả dứa. Có tất cả: 6 + 4 = 10 (quả dứa).",
+              "gradingGuide": "Viết đúng phép tính 6 + 4 = 10 được 1,0 điểm.",
+              "answerLines": 1
+            }
+          ]
+        }
+      ],
+      "matrix": {
+        "subject": "Toán",
+        "grade": 1,
+        "textbookSet": "Kết nối tri thức với cuộc sống",
+        "semester": "Cuối học kỳ 1",
+        "durationMinutes": 35,
+        "totalPoints": 10,
+        "totalQuestions": 13,
+        "topics": [
+          "So sánh số phạm vi 10",
+          "So sánh số",
+          "Phép cộng trong phạm vi 10",
+          "Phép cộng phạm vi 10",
+          "Phép trừ phạm vi 10",
+          "Biểu thức bằng nhau",
+          "Nhận biết hình vuông, hình chữ nhật, hình tam giác",
+          "Đếm hình vuông",
+          "So sánh hai biểu thức",
+          "Tính biểu thức cộng trừ phạm vi 10",
+          "Viết phép tính cộng theo tranh"
+        ],
+        "questionTypes": [
+          "Trắc nghiệm nhiều lựa chọn",
+          "Trả lời ngắn"
+        ],
+        "cognitiveBreakdown": {
+          "nhan_biet": {
+            "count": 7,
+            "percent": 54
+          },
+          "thong_hieu": {
+            "count": 4,
+            "percent": 31
+          },
+          "van_dung": {
+            "count": 2,
+            "percent": 15
+          }
+        }
+      },
+      "approvedByTeacher": false,
+      "hasAnswerKey": true,
+      "hasGradingGuide": true,
+      "createdAt": "2026-12-17T03:50:11.382Z",
+      "updatedAt": "2026-12-17T03:50:11.382Z",
+      "sourceFileName": "PHIẾU 11 (Toán 1).pdf",
+      "qualityNotes": [
+        "Số hóa nguyên bản từ Phiếu 11 Toán lớp 1 với đầy đủ Hình 1/2/3 nhận biết hình vuông, lưới 2×2 đếm hình vuông và tranh 6 quả dứa + 4 quả dứa."
+      ]
+    },
+    {
+      "id": "exam_237cb0238684",
+      "title": "Phiếu bài tập số 11 – Môn Tiếng Việt lớp 1 (Bình minh trong vườn)",
+      "examCode": "Phiếu 11 TV - Mẫu",
+      "mode": "recreated",
+      "schoolName": "Trường Tiểu học Hoa Sen",
+      "subject": "Tiếng Việt",
+      "grade": 1,
+      "textbookSet": "Kết nối tri thức với cuộc sống",
+      "semester": "Học kỳ 1",
+      "schoolYear": "2026 - 2027",
+      "durationMinutes": 35,
+      "totalPoints": 10,
+      "generalInstructions": "I. Đọc thầm bài văn sau rồi trả lời câu hỏi và làm bài tập.",
+      "sections": [
+        {
+          "id": "p11tv_sec1",
+          "title": "ĐỌC HIỂU VÀ BÀI TẬP TIẾNG VIỆT (10,0 điểm)",
+          "instructions": "Dựa vào nội dung bài đọc \"Bình minh trong vườn\", em hãy khoanh vào chữ cái trước ý trả lời đúng và hoàn thành bài tập.",
+          "questions": [
+            {
+              "id": "p11tv_q1",
+              "order": 1,
+              "displayNumber": "Câu 1",
+              "type": "multiple_choice",
+              "readingPassage": "BÌNH MINH TRONG VƯỜN\nCó tiếng chim hót véo von ở đầu vườn, tiếng hót trong trẻo, ngây thơ ấy làm tôi bừng tỉnh giấc. Tôi chui ra khỏi màn, bước chân ra vườn và khoan khoái hít thở không khí trong lành của buổi sớm mai. Tôi chợt nhận ra cái khoảnh vườn nhỏ nhà mình hôm nay mới đẹp làm sao.\n(Theo Trần Thu Hà)",
+              "prompt": "Tiếng chim hót véo von ở đâu?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "trong rừng"
+                },
+                {
+                  "label": "B",
+                  "text": "ngoài cánh đồng"
+                },
+                {
+                  "label": "C",
+                  "text": "đầu vườn"
+                }
+              ],
+              "points": 1.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Đọc hiểu chi tiết văn bản",
+              "correctAnswer": "C",
+              "solution": "Câu đầu bài văn viết: \"Có tiếng chim hót véo von ở đầu vườn\". Chọn C.",
+              "gradingGuide": "Khoanh đúng C được 1,5 điểm."
+            },
+            {
+              "id": "p11tv_q2",
+              "order": 2,
+              "displayNumber": "Câu 2",
+              "type": "multiple_choice",
+              "prompt": "Cảnh vật trong vườn được tả vào thời điểm nào trong ngày?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "sáng sớm"
+                },
+                {
+                  "label": "B",
+                  "text": "giữa trưa"
+                },
+                {
+                  "label": "C",
+                  "text": "chiều tối"
+                }
+              ],
+              "points": 1.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Đọc hiểu thời điểm sự việc",
+              "correctAnswer": "A",
+              "solution": "Bài văn có nhan đề \"Bình minh trong vườn\" và nhắc tới \"buổi sớm mai\". Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 1,5 điểm."
+            },
+            {
+              "id": "p11tv_q3",
+              "order": 3,
+              "displayNumber": "Câu 3",
+              "type": "multiple_choice",
+              "prompt": "Âm thanh gì trong vườn làm bạn nhỏ tỉnh giấc?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Tiếng đàn gà rủ nhau đi kiếm mồi."
+                },
+                {
+                  "label": "B",
+                  "text": "Tiếng chim hót trong trẻo, ngây thơ."
+                },
+                {
+                  "label": "C",
+                  "text": "Tiếng cành cây vặn mình trong gió."
+                }
+              ],
+              "points": 1.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Đọc hiểu nội dung bài đọc",
+              "correctAnswer": "B",
+              "solution": "Bài văn nêu: \"tiếng hót trong trẻo, ngây thơ ấy làm tôi bừng tỉnh giấc\". Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 1,5 điểm."
+            },
+            {
+              "id": "p11tv_q4",
+              "order": 4,
+              "displayNumber": "Câu 4",
+              "type": "short_answer",
+              "prompt": "Đúng ghi Đ, sai ghi S vào ô trống:\n   a. Tôi chợt nhận ra khoảnh vườn nhà mình hôm nay rất đẹp. [  ]\n   b. Tôi chợt nhận ra khoảnh vườn nhà mình hôm nay rất to. [  ]",
+              "points": 1.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Đọc hiểu đúng/sai",
+              "correctAnswer": "Đ ; S",
+              "acceptableAnswers": [
+                "Đ, S",
+                "Đ S",
+                "Đ;S"
+              ],
+              "solution": "Ý a đúng (Đ); ý b sai (S) vì trong bài là \"khoảnh vườn nhỏ\".",
+              "gradingGuide": "Đúng mỗi ý được 0,75 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p11tv_q5",
+              "order": 5,
+              "displayNumber": "Câu 5",
+              "type": "short_answer",
+              "prompt": "Điền om hay ôm vào chỗ chấm:\n   l........ khom          h........ qua",
+              "points": 2,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Chính tả vần om / ôm",
+              "correctAnswer": "lom khom ; hôm qua",
+              "acceptableAnswers": [
+                "om ; ôm",
+                "om, ôm",
+                "om ôm",
+                "lom khom, hôm qua"
+              ],
+              "solution": "Điền vần om vào \"lom khom\" và vần ôm vào \"hôm qua\".",
+              "gradingGuide": "Điền đúng mỗi vần được 1,0 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p11tv_q6",
+              "order": 6,
+              "displayNumber": "Câu 6",
+              "type": "essay",
+              "prompt": "Sắp xếp và viết thành câu đúng:\n   về quê. / Mẹ / bé / cho",
+              "visualNote": "Khung giấy ô ly chuẩn tập viết lớp 1 (3 dòng ô ly) để học sinh nắn nót viết lại câu hoàn chỉnh.",
+              "visualSpec": {
+                "kind": "handwriting_grid",
+                "writingRows": 3,
+                "caption": "Khung ô ly tập viết câu hoàn chỉnh"
+              },
+              "points": 2,
+              "cognitiveLevel": "van_dung",
+              "topic": "Sắp xếp từ thành câu",
+              "correctAnswer": "Mẹ cho bé về quê.",
+              "acceptableAnswers": [
+                "Mẹ cho bé về quê"
+              ],
+              "solution": "Câu đúng là: Mẹ cho bé về quê. (Lưu ý viết hoa chữ cái đầu câu \"Mẹ\" và có dấu chấm cuối câu).",
+              "gradingGuide": "Sắp xếp đúng thứ tự từ: 1,5 điểm; viết hoa đầu câu và dấu chấm cuối câu: 0,5 điểm.",
+              "answerLines": 2
+            }
+          ]
+        }
+      ],
+      "matrix": {
+        "subject": "Tiếng Việt",
+        "grade": 1,
+        "textbookSet": "Kết nối tri thức với cuộc sống",
+        "semester": "Học kỳ 1",
+        "durationMinutes": 35,
+        "totalPoints": 10,
+        "totalQuestions": 6,
+        "topics": [
+          "Đọc hiểu chi tiết văn bản",
+          "Đọc hiểu thời điểm sự việc",
+          "Đọc hiểu nội dung bài đọc",
+          "Đọc hiểu đúng/sai",
+          "Chính tả vần om / ôm",
+          "Sắp xếp từ thành câu"
+        ],
+        "questionTypes": [
+          "Trắc nghiệm nhiều lựa chọn",
+          "Trả lời ngắn",
+          "Tự luận / Giải toán"
+        ],
+        "cognitiveBreakdown": {
+          "nhan_biet": {
+            "count": 2,
+            "percent": 33
+          },
+          "thong_hieu": {
+            "count": 3,
+            "percent": 50
+          },
+          "van_dung": {
+            "count": 1,
+            "percent": 17
+          }
+        }
+      },
+      "approvedByTeacher": false,
+      "hasAnswerKey": true,
+      "hasGradingGuide": true,
+      "createdAt": "2026-12-17T03:50:11.382Z",
+      "updatedAt": "2026-12-17T03:50:11.382Z",
+      "sourceFileName": "PHIẾU 11 (Tiếng Việt 1).pdf",
+      "qualityNotes": [
+        "Số hóa nguyên bản từ Phiếu 11 Tiếng Việt lớp 1, kiểm tra chính tả và vẽ khung giấy ô ly tập viết 4 ô chuẩn tiểu học cho câu sắp xếp câu."
+      ]
+    },
+    {
+      "id": "exam_dfa99a82a17c",
+      "title": "Phiếu bài tập số 10 – Môn Tiếng Việt lớp 1 (Thỏ và Sẻ)",
+      "examCode": "Phiếu 10 TV - Mẫu",
+      "mode": "recreated",
+      "schoolName": "Trường Tiểu học Hoa Sen",
+      "subject": "Tiếng Việt",
+      "grade": 1,
+      "textbookSet": "Kết nối tri thức với cuộc sống",
+      "semester": "Học kỳ 1",
+      "schoolYear": "2026 - 2027",
+      "durationMinutes": 35,
+      "totalPoints": 10,
+      "generalInstructions": "Đọc thầm bài \"Thỏ và Sẻ\", khoanh tròn vào chữ cái đặt trước ý trả lời đúng và hoàn thành bài tập.",
+      "sections": [
+        {
+          "id": "p10tv_sec1",
+          "title": "ĐỌC HIỂU VÀ LUYỆN TẬP (10,0 điểm)",
+          "questions": [
+            {
+              "id": "p10tv_q1",
+              "order": 1,
+              "displayNumber": "Câu 1",
+              "type": "multiple_choice",
+              "readingPassage": "THỎ VÀ SẺ\nNhà Thỏ ở cạnh khu rừng già. Một hôm, Thỏ ra vườn tìm những củ cà rốt còn sót lại. Đang tìm kiếm, chợt nó giật thột vì một tiếng kêu yếu ớt vọng lại. Chạy tới gần, nó thấy một chú sẻ nhỏ đang nằm run rẩy giữa luống cà rốt. Chú Sẻ bị gãy một cánh, có vẻ rất yếu. Thỏ bảo Sẻ: “Cứ yên tâm, tôi sẽ cứu bạn”...",
+              "prompt": "Nhà Thỏ ở đâu?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Nhà Thỏ ở cạnh cây cà rốt."
+                },
+                {
+                  "label": "B",
+                  "text": "Nhà Thỏ ở cạnh cây đa."
+                },
+                {
+                  "label": "C",
+                  "text": "Nhà Thỏ ở cạnh khu rừng già."
+                }
+              ],
+              "points": 1.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Đọc hiểu chi tiết",
+              "correctAnswer": "C",
+              "solution": "Câu mở đầu bài viết: \"Nhà Thỏ ở cạnh khu rừng già.\" Chọn C.",
+              "gradingGuide": "Khoanh đúng C được 1,5 điểm."
+            },
+            {
+              "id": "p10tv_q2",
+              "order": 2,
+              "displayNumber": "Câu 2",
+              "type": "multiple_choice",
+              "prompt": "Thỏ ra vườn làm gì?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Thỏ ra vườn ngắm cảnh."
+                },
+                {
+                  "label": "B",
+                  "text": "Thỏ ra vườn tìm củ cà rốt."
+                },
+                {
+                  "label": "C",
+                  "text": "Thỏ ra vườn trồng cà rốt."
+                }
+              ],
+              "points": 1.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Đọc hiểu chi tiết",
+              "correctAnswer": "B",
+              "solution": "Bài đọc ghi rõ: \"Một hôm, Thỏ ra vườn tìm những củ cà rốt còn sót lại.\" Chọn B.",
+              "gradingGuide": "Khoanh đúng B được 1,5 điểm."
+            },
+            {
+              "id": "p10tv_q3",
+              "order": 3,
+              "displayNumber": "Câu 3",
+              "type": "matching",
+              "prompt": "Nối ý ở cột A với ý ở cột B cho phù hợp nội dung bài đọc:",
+              "visualNote": "Sơ đồ nối hai cột: Cột A gồm [Thỏ], [Sẻ]; Cột B gồm [bị đau ở cánh], [thích ăn cà rốt].",
+              "visualSpec": {
+                "kind": "matching_columns",
+                "leftTitle": "A",
+                "rightTitle": "B",
+                "leftItems": [
+                  "Thỏ",
+                  "Sẻ"
+                ],
+                "rightItems": [
+                  "bị đau ở cánh",
+                  "thích ăn cà rốt"
+                ]
+              },
+              "points": 2,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Nối nhân vật với đặc điểm",
+              "correctAnswer": "Thỏ – thích ăn cà rốt ; Sẻ – bị đau ở cánh",
+              "acceptableAnswers": [
+                "Thỏ - thích ăn cà rốt, Sẻ - bị đau ở cánh"
+              ],
+              "solution": "Thỏ nối với \"thích ăn cà rốt\"; Sẻ nối với \"bị đau ở cánh\".",
+              "gradingGuide": "Nối đúng mỗi cặp được 1,0 điểm.",
+              "answerLines": 2
+            },
+            {
+              "id": "p10tv_q4",
+              "order": 4,
+              "displayNumber": "Câu 4",
+              "type": "multiple_choice",
+              "prompt": "Chọn đáp án đúng để điền vào chỗ chấm:\nKhi được Thỏ giúp đỡ mình, Sẻ nói: Mình ………………… bạn nhiều.",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "Cảm ơn"
+                },
+                {
+                  "label": "B",
+                  "text": "Xin lỗi"
+                },
+                {
+                  "label": "C",
+                  "text": "Vui vẻ"
+                }
+              ],
+              "points": 1.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Lời cảm ơn trong giao tiếp",
+              "correctAnswer": "A",
+              "solution": "Khi được người khác giúp đỡ, ta cần nói lời \"Cảm ơn\". Chọn A.",
+              "gradingGuide": "Khoanh đúng A được 1,5 điểm."
+            },
+            {
+              "id": "p10tv_q5",
+              "order": 5,
+              "displayNumber": "Câu 5",
+              "type": "short_answer",
+              "prompt": "Khoanh vào đáp án đúng:\n   a) Cái .......ế    (A. g   |   B. gh   |   C. ng)\n   b) Con tr.......  (A. âu  |   B. ao   |   C. au)",
+              "points": 1.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Quy tắc chính tả g/gh và vần âu/ao/au",
+              "correctAnswer": "a) B. gh (ghế) ; b) A. âu (trâu)",
+              "acceptableAnswers": [
+                "B, A",
+                "gh, âu",
+                "gh ; âu",
+                "B ; A"
+              ],
+              "solution": "a) Trước ê viết gh → \"Cái ghế\" (B). b) \"Con trâu\" điền vần âu (A).",
+              "gradingGuide": "Đúng mỗi ý được 0,75 điểm.",
+              "answerLines": 1
+            },
+            {
+              "id": "p10tv_q6",
+              "order": 6,
+              "displayNumber": "Câu 6",
+              "type": "essay",
+              "prompt": "Sắp xếp các từ và viết lại thành câu có nghĩa:\n   Bà / cho / về / bé / quê",
+              "visualNote": "Khung giấy ô ly chuẩn tập viết lớp 1 (2 dòng ô ly).",
+              "visualSpec": {
+                "kind": "handwriting_grid",
+                "writingRows": 2,
+                "caption": "Khung ô ly tập viết câu có nghĩa"
+              },
+              "points": 2,
+              "cognitiveLevel": "van_dung",
+              "topic": "Sắp xếp từ thành câu",
+              "correctAnswer": "Bà cho bé về quê.",
+              "acceptableAnswers": [
+                "Bà cho bé về quê"
+              ],
+              "solution": "Câu có nghĩa là: Bà cho bé về quê.",
+              "gradingGuide": "Sắp xếp đúng từ ngữ: 1,5 điểm; viết hoa đầu câu và dấu chấm cuối câu: 0,5 điểm.",
+              "answerLines": 2
+            }
+          ]
+        }
+      ],
+      "matrix": {
+        "subject": "Tiếng Việt",
+        "grade": 1,
+        "textbookSet": "Kết nối tri thức với cuộc sống",
+        "semester": "Học kỳ 1",
+        "durationMinutes": 35,
+        "totalPoints": 10,
+        "totalQuestions": 6,
+        "topics": [
+          "Đọc hiểu chi tiết",
+          "Nối nhân vật với đặc điểm",
+          "Lời cảm ơn trong giao tiếp",
+          "Quy tắc chính tả g/gh và vần âu/ao/au",
+          "Sắp xếp từ thành câu"
+        ],
+        "questionTypes": [
+          "Trắc nghiệm nhiều lựa chọn",
+          "Nối cột",
+          "Trả lời ngắn",
+          "Tự luận / Giải toán"
+        ],
+        "cognitiveBreakdown": {
+          "nhan_biet": {
+            "count": 2,
+            "percent": 33
+          },
+          "thong_hieu": {
+            "count": 3,
+            "percent": 50
+          },
+          "van_dung": {
+            "count": 1,
+            "percent": 17
+          }
+        }
+      },
+      "approvedByTeacher": false,
+      "hasAnswerKey": true,
+      "hasGradingGuide": true,
+      "createdAt": "2026-12-17T03:50:11.382Z",
+      "updatedAt": "2026-12-17T03:50:11.382Z",
+      "sourceFileName": "PHIẾU 10 (Tiếng Việt 1).pdf",
+      "qualityNotes": [
+        "Số hóa nguyên bản từ Phiếu 10 Tiếng Việt lớp 1 kèm sơ đồ nối hai cột A – B và khung ô ly tập viết lớp 1."
+      ]
+    },
+    {
+      "id": "exam_36366b99eb74",
+      "title": "PHIẾU BÀI TẬP TOÁN LỚP 1 - HỌC KÌ 1",
+      "examCode": "Đề mới 01",
+      "mode": "generated",
+      "parentSourceId": "exam_d19e5dbdf372",
+      "schoolName": "Trường Tiểu học ...",
+      "subject": "Toán",
+      "grade": 1,
+      "textbookSet": "Kết nối tri thức với cuộc sống",
+      "semester": "Học kì 1",
+      "schoolYear": "2026 - 2027",
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "generalInstructions": "Học sinh làm bài trong thời gian 40 phút. Trình bày cẩn thận.",
+      "sections": [
+        {
+          "id": "sec1_d7a72ab6746c",
+          "title": "PHẦN I. TRẮC NGHIỆM",
+          "instructions": "Khoanh tròn vào chữ cái đặt trước câu trả lời đúng hoặc thực hiện theo yêu cầu.",
+          "questions": [
+            {
+              "id": "q1_1_3dabaf849348",
+              "order": 1,
+              "displayNumber": "Câu 1",
+              "type": "multiple_choice",
+              "prompt": "Số lớn nhất trong các số 3, 7, 5, 9 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "3"
+                },
+                {
+                  "label": "B",
+                  "text": "7"
+                },
+                {
+                  "label": "C",
+                  "text": "5"
+                },
+                {
+                  "label": "D",
+                  "text": "9"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số",
+              "correctAnswer": "D",
+              "solution": "So sánh các số ta thấy 9 là số lớn nhất.",
+              "gradingGuide": "Chọn đúng phương án D đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_2_b0d03d8ddb37",
+              "order": 2,
+              "displayNumber": "Câu 2",
+              "type": "multiple_choice",
+              "prompt": "Dấu thích hợp để điền vào chỗ chấm là: 6 .... 9",
+              "options": [
+                {
+                  "label": "A",
+                  "text": ">"
+                },
+                {
+                  "label": "B",
+                  "text": "<"
+                },
+                {
+                  "label": "C",
+                  "text": ""
+                },
+                {
+                  "label": "D",
+                  "text": ""
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "So sánh số",
+              "correctAnswer": "B",
+              "solution": "Vì 6 bé hơn 9 nên điền dấu <.",
+              "gradingGuide": "Chọn đúng phương án B đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_3_a908e7e5011b",
+              "order": 3,
+              "displayNumber": "Câu 3",
+              "type": "fill_blank",
+              "prompt": "Hình vẽ bên có bao nhiêu bông hoa?",
+              "visualNote": "Học sinh quan sát hình vẽ minh họa có 6 bông hoa.",
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Đếm số lượng",
+              "correctAnswer": "6",
+              "acceptableAnswers": [
+                "sáu",
+                "6"
+              ],
+              "solution": "Đếm lần lượt các bông hoa ta được tổng cộng 6 bông hoa.",
+              "gradingGuide": "Điền đúng số 6 đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_4_89117104d6f6",
+              "order": 4,
+              "displayNumber": "Câu 4",
+              "type": "true_false",
+              "prompt": "Điền Đ (đúng) hoặc S (sai) vào ô trống:\n3 < 7    [  ]        8 > 6    [  ]",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "3 < 7 đúng, 8 > 6 đúng"
+                },
+                {
+                  "label": "B",
+                  "text": "3 < 7 đúng, 8 > 6 sai"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "So sánh số",
+              "correctAnswer": "A",
+              "solution": "3 nhỏ hơn 7 là đúng (Đ); 8 lớn hơn 6 là đúng (Đ).",
+              "gradingGuide": "Điền đúng cả hai ô trống đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_5_d1aa392f0026",
+              "order": 5,
+              "displayNumber": "Câu 5",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 4 + 5 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "8"
+                },
+                {
+                  "label": "B",
+                  "text": "9"
+                },
+                {
+                  "label": "C",
+                  "text": "10"
+                },
+                {
+                  "label": "D",
+                  "text": "7"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép cộng trong phạm vi 10",
+              "correctAnswer": "B",
+              "solution": "4 cộng 5 bằng 9.",
+              "gradingGuide": "Chọn đúng phương án B đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_6_7a22cb09aaa2",
+              "order": 6,
+              "displayNumber": "Câu 6",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 7 - 2 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "4"
+                },
+                {
+                  "label": "B",
+                  "text": "6"
+                },
+                {
+                  "label": "C",
+                  "text": "5"
+                },
+                {
+                  "label": "D",
+                  "text": "3"
+                }
+              ],
+              "points": 0.5,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Phép trừ trong phạm vi 10",
+              "correctAnswer": "C",
+              "solution": "7 trừ 2 bằng 5.",
+              "gradingGuide": "Chọn đúng phương án C đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_7_0fd687e6b716",
+              "order": 7,
+              "displayNumber": "Câu 7",
+              "type": "multiple_choice",
+              "prompt": "Kết quả của phép tính 4 + 4 - 2 là:",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "5"
+                },
+                {
+                  "label": "B",
+                  "text": "6"
+                },
+                {
+                  "label": "C",
+                  "text": "7"
+                },
+                {
+                  "label": "D",
+                  "text": "8"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Tính giá trị biểu thức",
+              "correctAnswer": "B",
+              "solution": "Thực hiện từ trái sang phải: 4 + 4 = 8, sau đó lấy 8 - 2 = 6.",
+              "gradingGuide": "Chọn đúng phương án B đạt 1,0 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_8_35716f80d432",
+              "order": 8,
+              "displayNumber": "Câu 8",
+              "type": "multiple_choice",
+              "prompt": "Đâu là hình khối hộp chữ nhật trong các hình sau?",
+              "visualNote": "Hiển thị các hình khối: Khối lập phương, khối hộp chữ nhật, khối trụ, khối cầu.",
+              "points": 1,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Hình học",
+              "correctAnswer": "B",
+              "solution": "Nhận diện đúng đặc điểm của khối hộp chữ nhật.",
+              "gradingGuide": "Chọn đúng hình khối hộp chữ nhật đạt 1,0 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q1_9_6a4bbb0771ab",
+              "order": 9,
+              "displayNumber": "Câu 9",
+              "type": "multiple_choice",
+              "prompt": "Quan sát dãy hình: 🔺, 🔵, 🔺, 🔵, 🔺, ... Hình tiếp theo là gì?",
+              "options": [
+                {
+                  "label": "A",
+                  "text": "🔺"
+                },
+                {
+                  "label": "B",
+                  "text": "🔵"
+                },
+                {
+                  "label": "C",
+                  "text": "🟩"
+                },
+                {
+                  "label": "D",
+                  "text": "⭐"
+                }
+              ],
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Quy luật",
+              "correctAnswer": "B",
+              "solution": "Quy luật lặp lại cứ 1 hình tam giác đến 1 hình tròn. Sau hình tam giác sẽ là hình tròn (🔵).",
+              "gradingGuide": "Chọn đúng phương án B đạt 1,0 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            }
+          ]
+        },
+        {
+          "id": "sec2_e7ed5748a55b",
+          "title": "II. TỰ LUẬN",
+          "instructions": "Giải các bài toán sau:",
+          "questions": [
+            {
+              "id": "q2_1_bf9b9550c40b",
+              "order": 10,
+              "displayNumber": "Câu 10",
+              "type": "fill_blank",
+              "prompt": "Tính.\n3 + 4 = ........\n9 - 5 = ........",
+              "points": 1,
+              "cognitiveLevel": "nhan_biet",
+              "topic": "Cộng trừ trong phạm vi 10",
+              "correctAnswer": "7 và 4",
+              "acceptableAnswers": [
+                "7, 4",
+                "7; 4"
+              ],
+              "solution": "3 + 4 = 7; 9 - 5 = 4.",
+              "gradingGuide": "Điền đúng mỗi phép tính đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q2_2_8b415bfae957",
+              "order": 11,
+              "displayNumber": "Câu 11",
+              "type": "fill_blank",
+              "prompt": "Tính giá trị biểu thức:\n5 + 2 - 3 = .......\n7 - 3 - 2 = .......",
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Biểu thức hai dấu phép tính",
+              "correctAnswer": "4 và 2",
+              "acceptableAnswers": [
+                "4, 2",
+                "4; 2"
+              ],
+              "solution": "5 + 2 - 3 = 7 - 3 = 4; 7 - 3 - 2 = 4 - 2 = 2.",
+              "gradingGuide": "Điền đúng mỗi biểu thức đạt 0,5 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            },
+            {
+              "id": "q2_3_33a4eb6ece67",
+              "order": 12,
+              "displayNumber": "Câu 12",
+              "type": "essay",
+              "prompt": "Viết phép tính thích hợp với hình vẽ (Có 4 con gà đang ăn, có thêm 3 con gà chạy tới).",
+              "visualNote": "Tranh vẽ 4 con gà và 3 con gà.",
+              "points": 1,
+              "cognitiveLevel": "thong_hieu",
+              "topic": "Giải toán có lời văn / Phép cộng qua hình vẽ",
+              "correctAnswer": "4 + 3 = 7",
+              "acceptableAnswers": [
+                "4+3=7"
+              ],
+              "solution": "Ban đầu có 4 con gà, thêm 3 con gà. Phép tính là: 4 + 3 = 7.",
+              "gradingGuide": "Viết đúng phép tính 4 + 3 = 7 đạt 1,0 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 3
+            },
+            {
+              "id": "q2_4_1f793775feb9",
+              "order": 13,
+              "displayNumber": "Câu 13",
+              "type": "fill_blank",
+              "prompt": "Điền số thích hợp vào ô trống của tháp số:\n   [ ? ]\n [3] [4]",
+              "visualNote": "Tháp số gồm 2 hàng: hàng trên là 1 ô, hàng dưới là 2 ô chứa số 3 và 4.",
+              "points": 1,
+              "cognitiveLevel": "van_dung",
+              "topic": "Cấu tạo số / Tháp số",
+              "correctAnswer": "7",
+              "acceptableAnswers": [
+                "7"
+              ],
+              "solution": "Tháp số cộng hai ô ở dưới để ra ô ở trên: 3 + 4 = 7.",
+              "gradingGuide": "Điền đúng số 7 đạt 1,0 điểm.",
+              "needsReview": false,
+              "verifiedByTeacher": false,
+              "answerLines": 2
+            }
+          ]
+        }
+      ],
+      "matrix": {
+        "subject": "Toán",
+        "grade": 1,
+        "textbookSet": "Kết nối tri thức với cuộc sống",
+        "semester": "Học kì 1",
+        "durationMinutes": 40,
+        "totalPoints": 10,
+        "totalQuestions": 13,
+        "topics": [
+          "So sánh số",
+          "Đếm số lượng",
+          "Phép cộng trong phạm vi 10",
+          "Phép trừ trong phạm vi 10",
+          "Tính giá trị biểu thức",
+          "Hình học",
+          "Quy luật",
+          "Cộng trừ trong phạm vi 10",
+          "Biểu thức hai dấu phép tính",
+          "Giải toán có lời văn / Phép cộng qua hình vẽ",
+          "Cấu tạo số / Tháp số"
+        ],
+        "questionTypes": [
+          "Trắc nghiệm nhiều lựa chọn",
+          "Điền khuyết",
+          "Đúng / Sai",
+          "Tự luận / Giải toán"
+        ],
+        "cognitiveBreakdown": {
+          "nhan_biet": {
+            "count": 7,
+            "percent": 54
+          },
+          "thong_hieu": {
+            "count": 4,
+            "percent": 31
+          },
+          "van_dung": {
+            "count": 2,
+            "percent": 15
+          }
+        }
+      },
+      "approvedByTeacher": false,
+      "hasAnswerKey": true,
+      "hasGradingGuide": true,
+      "createdAt": "2026-12-17T03:32:55.073Z",
+      "updatedAt": "2026-12-17T03:32:55.073Z",
+      "qualityNotes": [
+        "Đã kiểm tra kỹ các phép tính cộng trừ trong phạm vi 10, đảm bảo tính chính xác 100%.",
+        "Ngữ liệu và mức độ câu hỏi phù hợp với chương trình lớp 1 bộ sách Kết nối tri thức với cuộc sống."
+      ]
+    }
+  ],
+  "links": [],
+  "submissions": []
+}

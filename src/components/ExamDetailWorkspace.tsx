@@ -33,6 +33,7 @@ import {
   exportExamToDocx,
   type DocxExportMode,
 } from '../utils/exportDocx';
+import { ExamVisualRenderer } from './ExamVisualRenderer';
 
 interface ExamDetailWorkspaceProps {
   exam: ExamDocument;
@@ -640,9 +641,9 @@ export function ExamDetailWorkspace({
                       </strong>{' '}
                       {q.prompt}
                     </p>
-                    {q.visualNote && (
-                      <div className="p-3 border border-dashed border-slate-400 bg-slate-50 text-sm italic">
-                        <strong>[Hình minh họa / Sơ đồ]:</strong> {q.visualNote}
+                    {(q.visualSpec || q.visualNote) && (
+                      <div className="flex justify-center">
+                        <ExamVisualRenderer visualSpec={q.visualSpec} visualNote={q.visualNote} />
                       </div>
                     )}
                     {q.tableData && q.tableData.headers.length > 0 && (
@@ -825,6 +826,10 @@ export function ExamDetailWorkspace({
                         className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
 
+                      {q.visualSpec && (
+                        <ExamVisualRenderer visualSpec={q.visualSpec} compact />
+                      )}
+
                       {q.visualNote && (
                         <input
                           type="text"
@@ -935,6 +940,9 @@ export function ExamDetailWorkspace({
                         <span className="text-slate-500">{q.topic || questionTypeLabel(q.type)}</span>
                       </div>
                       <p className="text-xs text-slate-600">{q.prompt}</p>
+                      {q.visualSpec && (
+                        <ExamVisualRenderer visualSpec={q.visualSpec} compact />
+                      )}
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <label className="block space-y-1">

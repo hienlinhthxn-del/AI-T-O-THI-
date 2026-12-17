@@ -232,6 +232,14 @@ export default function App() {
     handleOpenExam(res.exam.id);
   };
 
+  const handleSeedSamplePack = async () => {
+    await api.seedSamplePack();
+    await refreshAllData();
+    setSelectedExamId(null);
+    setActiveTab('library');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const pendingEssayCount = submissions.filter((s) => s.hasPendingEssays).length;
 
   return (
@@ -446,6 +454,7 @@ export default function App() {
               onNavigate={(tab) => handleNavClick(tab)}
               onOpenExam={handleOpenExam}
               onSeedSample={handleSeedSample}
+              onSeedSamplePack={handleSeedSamplePack}
             />
           ) : activeTab === 'recreate' ? (
             <RecreatePdfView
@@ -465,6 +474,7 @@ export default function App() {
               onOpenExam={handleOpenExam}
               onNavigateRecreate={() => handleNavClick('recreate')}
               onSeedSample={handleSeedSample}
+              onSeedSamplePack={handleSeedSamplePack}
             />
           ) : activeTab === 'library' ? (
             <LibraryView
@@ -476,6 +486,7 @@ export default function App() {
               onGenerateFromExam={handleGenerateFromExam}
               onOpenPracticePreview={(shareId) => setPreviewShareId(shareId)}
               onNavigateRecreate={() => handleNavClick('recreate')}
+              onSeedSamplePack={handleSeedSamplePack}
             />
           ) : (
             <ResultsGradingView submissions={submissions} onRefreshData={refreshAllData} />

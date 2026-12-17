@@ -24,6 +24,7 @@ interface GenerateExamViewProps {
   onOpenExam: (examId: string) => void;
   onNavigateRecreate: () => void;
   onSeedSample: () => Promise<void>;
+  onSeedSamplePack: () => Promise<void>;
 }
 
 const VARIANT_CHOICES = [1, 2, 3, 5, 10];
@@ -36,6 +37,7 @@ export function GenerateExamView({
   onOpenExam,
   onNavigateRecreate,
   onSeedSample,
+  onSeedSamplePack,
 }: GenerateExamViewProps) {
   // Combine saved exams + readable parsed PDFs into selectable source options
   const sourceOptions = useMemo(() => {
@@ -198,14 +200,29 @@ export function GenerateExamView({
             onClick={async () => {
               setSeeding(true);
               try {
+                await onSeedSamplePack();
+              } finally {
+                setSeeding(false);
+              }
+            }}
+            className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-60 whitespace-nowrap"
+          >
+            {seeding ? 'Đang nạp 5 phiếu mẫu...' : 'Nạp 5 phiếu mẫu Toán & Tiếng Việt (có hình)'}
+          </button>
+          <button
+            type="button"
+            disabled={seeding}
+            onClick={async () => {
+              setSeeding(true);
+              try {
                 await onSeedSample();
               } finally {
                 setSeeding(false);
               }
             }}
-            className="px-5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-sm font-semibold hover:bg-emerald-100 disabled:opacity-60"
+            className="px-5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-sm font-semibold hover:bg-emerald-100 disabled:opacity-60 whitespace-nowrap"
           >
-            {seeding ? 'Đang tạo đề mẫu...' : 'Tạo đề mẫu Toán lớp 4 dùng thử'}
+            {seeding ? 'Đang tạo đề mẫu...' : 'Tạo đề mẫu Toán lớp 4'}
           </button>
         </div>
       </div>
@@ -220,7 +237,8 @@ export function GenerateExamView({
         </h1>
         <p className="text-sm text-slate-600 mt-1">
           AI phân tích cấu trúc, ma trận nhận thức và dạng bài của đề mẫu, sau đó biên soạn 1 đến 10
-          mã đề mới thay đổi hoàn toàn số liệu, ngữ liệu và tình huống nhưng giữ đúng độ khó.
+          mã đề mới thay đổi hoàn toàn số liệu, ngữ liệu và tự động vẽ hình minh họa tương tự cho
+          mọi câu có hình vẽ (xuất được thẳng vào file Word và bài làm trực tuyến).
         </p>
       </div>
 

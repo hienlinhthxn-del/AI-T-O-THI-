@@ -99,6 +99,11 @@ export const api = {
   seedSampleExam: () =>
     apiFetch<{ exam: ExamDocument }>('/api/exams/seed-sample', { method: 'POST' }),
 
+  seedSamplePack: () =>
+    apiFetch<{ exams: ExamDocument[]; addedCount: number }>('/api/exams/seed-sample-pack', {
+      method: 'POST',
+    }),
+
   updateExam: (id: string, exam: ExamDocument) =>
     apiFetch<{ exam: ExamDocument }>(`/api/exams/${id}`, {
       method: 'PUT',

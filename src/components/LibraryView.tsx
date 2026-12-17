@@ -31,6 +31,7 @@ interface LibraryViewProps {
   onGenerateFromExam: (examId: string) => void;
   onOpenPracticePreview: (shareId: string) => void;
   onNavigateRecreate: () => void;
+  onSeedSamplePack: () => Promise<void>;
 }
 
 export function LibraryView({
@@ -42,6 +43,7 @@ export function LibraryView({
   onGenerateFromExam,
   onOpenPracticePreview,
   onNavigateRecreate,
+  onSeedSamplePack,
 }: LibraryViewProps) {
   const [sectionTab, setSectionTab] = useState<'all' | 'recreated' | 'generated' | 'pdfs' | 'links'>('all');
   const [search, setSearch] = useState('');
@@ -51,6 +53,7 @@ export function LibraryView({
   const [dateFilter, setDateFilter] = useState<'all' | 'today' | '7d' | '30d'>('all');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [seedingPack, setSeedingPack] = useState(false);
 
   const filteredExams = useMemo(() => {
     const now = Date.now();
@@ -115,13 +118,30 @@ export function LibraryView({
               Lưu trữ và tra cứu toàn bộ đề PDF gốc, đề đã tái tạo, đề AI sinh mới, đáp án và đường link luyện tập.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onNavigateRecreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 whitespace-nowrap shrink-0"
-          >
-            <FilePlus2 className="w-4 h-4" /> Tải thêm PDF mới
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              disabled={seedingPack}
+              onClick={async () => {
+                setSeedingPack(true);
+                try {
+                  await onSeedSamplePack();
+                } finally {
+                  setSeedingPack(false);
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 whitespace-nowrap shrink-0 disabled:opacity-60"
+            >
+              {seedingPack ? 'Đang nạp...' : 'Nạp 5 phiếu mẫu có hình'}
+            </button>
+            <button
+              type="button"
+              onClick={onNavigateRecreate}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 whitespace-nowrap shrink-0"
+            >
+              <FilePlus2 className="w-4 h-4" /> Tải thêm PDF mới
+            </button>
+          </div>
         </div>
 
         {/* Category Filter Tabs */}

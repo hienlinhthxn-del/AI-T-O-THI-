@@ -4,6 +4,9 @@ import type {
   ExamQuestion,
   ExamSection,
   GenerateExamParams,
+  QuestionVisualSpec,
+  VisualItemType,
+  VisualShapeType,
 } from '../src/types.ts';
 import { computeMatrixFromExam, generateId } from './store.ts';
 
@@ -136,6 +139,199 @@ const QUESTION_SCHEMA = {
       type: 'string',
       description: 'Mô tả chi tiết hình vẽ, sơ đồ, hình học trong đề nếu có',
     },
+    visualSpec: {
+      type: 'object',
+      description:
+        'BẮT BUỘC điền nếu câu hỏi có hình minh họa, hình vẽ, tranh đếm đồ vật/con vật, dãy quy luật hình, khối 3D, lưới đếm hình vuông, tháp số, cột nối A-B, khung ô ly luyện viết, đồng hồ hoặc hình học. Hệ thống sẽ vẽ thành hình vector sắc nét trên giao diện và file Word.',
+      properties: {
+        kind: {
+          type: 'string',
+          enum: [
+            'counting_groups',
+            'shape_sequence',
+            'shape_gallery',
+            'square_grid',
+            'number_pyramid',
+            'matching_columns',
+            'handwriting_grid',
+            'clock_face',
+            'custom_geometry',
+          ],
+        },
+        caption: { type: 'string' },
+        groups: {
+          type: 'array',
+          description: 'Dùng cho kind=counting_groups (các nhóm đồ vật/con vật để đếm hoặc viết phép tính)',
+          items: {
+            type: 'object',
+            properties: {
+              item: {
+                type: 'string',
+                enum: [
+                  'pencil',
+                  'apple',
+                  'pineapple',
+                  'frog',
+                  'bird',
+                  'fish',
+                  'flower',
+                  'star',
+                  'ball',
+                  'carrot',
+                  'candy',
+                  'butterfly',
+                  'duck',
+                  'leaf',
+                  'book',
+                  'child',
+                  'dot',
+                ],
+              },
+              count: { type: 'integer' },
+              label: { type: 'string' },
+              color: { type: 'string' },
+              motion: { type: 'string', enum: ['static', 'flying_away', 'coming'] },
+            },
+            required: ['item', 'count'],
+          },
+        },
+        dividerStyle: { type: 'string', enum: ['box', 'dashed_oval', 'dashed_line', 'scene'] },
+        showArrowBoxes: { type: 'boolean' },
+        equationBoxes: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Ví dụ ["","","","",""] cho 5 ô trống phép tính hoặc ["","+","","+","","=",""]',
+        },
+        sequence: {
+          type: 'array',
+          description: 'Dùng cho kind=shape_sequence (dãy hình có quy luật và ô ?)',
+          items: {
+            type: 'object',
+            properties: {
+              shape: {
+                type: 'string',
+                enum: [
+                  'circle',
+                  'triangle',
+                  'square',
+                  'rectangle',
+                  'cube',
+                  'cuboid',
+                  'sphere',
+                  'cylinder',
+                  'star',
+                  'diamond',
+                  'question',
+                ],
+              },
+              color: { type: 'string' },
+              label: { type: 'string' },
+            },
+            required: ['shape'],
+          },
+        },
+        optionShapes: {
+          type: 'array',
+          description: 'Các hình đáp án A, B, C ngay dưới dãy quy luật',
+          items: {
+            type: 'object',
+            properties: {
+              label: { type: 'string' },
+              shape: {
+                type: 'string',
+                enum: [
+                  'circle',
+                  'triangle',
+                  'square',
+                  'rectangle',
+                  'cube',
+                  'cuboid',
+                  'sphere',
+                  'cylinder',
+                  'star',
+                  'diamond',
+                  'question',
+                ],
+              },
+              color: { type: 'string' },
+            },
+            required: ['label', 'shape'],
+          },
+        },
+        galleryItems: {
+          type: 'array',
+          description: 'Dùng cho kind=shape_gallery (ví dụ A. Khối hộp chữ nhật, B. Khối lập phương; hoặc Hình 1, Hình 2, Hình 3)',
+          items: {
+            type: 'object',
+            properties: {
+              label: { type: 'string' },
+              shape: {
+                type: 'string',
+                enum: [
+                  'circle',
+                  'triangle',
+                  'square',
+                  'rectangle',
+                  'cube',
+                  'cuboid',
+                  'sphere',
+                  'cylinder',
+                  'star',
+                  'diamond',
+                  'question',
+                ],
+              },
+              color: { type: 'string' },
+            },
+            required: ['label', 'shape'],
+          },
+        },
+        gridRows: { type: 'integer' },
+        gridCols: { type: 'integer' },
+        gridDiagonals: { type: 'boolean' },
+        pyramidRows: {
+          type: 'array',
+          description: 'Dùng cho kind=number_pyramid (từ đỉnh xuống đáy, ô trống để chuỗi rỗng "")',
+          items: { type: 'array', items: { type: 'string' } },
+        },
+        leftTitle: { type: 'string' },
+        rightTitle: { type: 'string' },
+        leftItems: { type: 'array', items: { type: 'string' } },
+        rightItems: { type: 'array', items: { type: 'string' } },
+        writingRows: { type: 'integer', description: 'Số dòng ô ly 4x4 cho bài tập viết câu Tiếng Việt (thường 2-3)' },
+        clockHour: { type: 'integer' },
+        clockMinute: { type: 'integer' },
+        geometryWidth: { type: 'integer' },
+        geometryHeight: { type: 'integer' },
+        geometryShapes: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              type: { type: 'string', enum: ['line', 'rect', 'circle', 'polygon', 'text'] },
+              x1: { type: 'number' },
+              y1: { type: 'number' },
+              x2: { type: 'number' },
+              y2: { type: 'number' },
+              x: { type: 'number' },
+              y: { type: 'number' },
+              width: { type: 'number' },
+              height: { type: 'number' },
+              cx: { type: 'number' },
+              cy: { type: 'number' },
+              r: { type: 'number' },
+              points: { type: 'string' },
+              text: { type: 'string' },
+              stroke: { type: 'string' },
+              fill: { type: 'string' },
+              dashed: { type: 'boolean' },
+            },
+            required: ['type'],
+          },
+        },
+      },
+      required: ['kind'],
+    },
     points: { type: 'number' },
     cognitiveLevel: {
       type: 'string',
@@ -207,6 +403,201 @@ const PDF_ANALYSIS_SCHEMA = {
   required: ['readable', 'title', 'subject', 'grade', 'durationMinutes', 'sections'],
 };
 
+const VALID_VISUAL_KINDS: QuestionVisualSpec['kind'][] = [
+  'counting_groups',
+  'shape_sequence',
+  'shape_gallery',
+  'square_grid',
+  'number_pyramid',
+  'matching_columns',
+  'handwriting_grid',
+  'clock_face',
+  'custom_geometry',
+];
+
+const VALID_VISUAL_ITEMS: VisualItemType[] = [
+  'pencil',
+  'apple',
+  'pineapple',
+  'frog',
+  'bird',
+  'fish',
+  'flower',
+  'star',
+  'ball',
+  'carrot',
+  'candy',
+  'butterfly',
+  'duck',
+  'leaf',
+  'book',
+  'child',
+  'dot',
+];
+
+const VALID_VISUAL_SHAPES: VisualShapeType[] = [
+  'circle',
+  'triangle',
+  'square',
+  'rectangle',
+  'cube',
+  'cuboid',
+  'sphere',
+  'cylinder',
+  'star',
+  'diamond',
+  'question',
+];
+
+function normalizeVisualSpec(raw: unknown): QuestionVisualSpec | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const v = raw as Record<string, unknown>;
+  const kind = String(v.kind || '') as QuestionVisualSpec['kind'];
+  if (!VALID_VISUAL_KINDS.includes(kind)) return undefined;
+
+  const spec: QuestionVisualSpec = { kind };
+  if (typeof v.caption === 'string' && v.caption.trim()) {
+    spec.caption = v.caption.trim();
+  }
+
+  if (kind === 'counting_groups') {
+    const groups = Array.isArray(v.groups)
+      ? v.groups
+          .map((gRaw) => {
+            const g = gRaw as Record<string, unknown>;
+            const item = String(g.item || 'dot') as VisualItemType;
+            const count = Math.max(0, Math.min(20, Math.round(Number(g.count) || 0)));
+            const motion: 'static' | 'flying_away' | 'coming' =
+              g.motion === 'flying_away'
+                ? 'flying_away'
+                : g.motion === 'coming'
+                  ? 'coming'
+                  : 'static';
+            return {
+              item: VALID_VISUAL_ITEMS.includes(item) ? item : 'dot',
+              count,
+              label: typeof g.label === 'string' && g.label.trim() ? g.label.trim() : undefined,
+              color: typeof g.color === 'string' && g.color.trim() ? g.color.trim() : undefined,
+              motion,
+            };
+          })
+          .filter((g) => g.count > 0)
+      : [];
+    if (groups.length === 0) return undefined;
+    spec.groups = groups;
+    if (
+      v.dividerStyle === 'box' ||
+      v.dividerStyle === 'dashed_oval' ||
+      v.dividerStyle === 'dashed_line' ||
+      v.dividerStyle === 'scene'
+    ) {
+      spec.dividerStyle = v.dividerStyle;
+    }
+    if (typeof v.showArrowBoxes === 'boolean') spec.showArrowBoxes = v.showArrowBoxes;
+    if (Array.isArray(v.equationBoxes) && v.equationBoxes.length > 0) {
+      spec.equationBoxes = v.equationBoxes.slice(0, 9).map((b) => String(b ?? ''));
+    }
+    return spec;
+  }
+
+  if (kind === 'shape_sequence') {
+    const seq = Array.isArray(v.sequence)
+      ? v.sequence.slice(0, 14).map((sRaw) => {
+          const s = sRaw as Record<string, unknown>;
+          const shape = String(s.shape || 'circle') as VisualShapeType;
+          return {
+            shape: VALID_VISUAL_SHAPES.includes(shape) ? shape : 'circle',
+            color: typeof s.color === 'string' && s.color.trim() ? s.color.trim() : undefined,
+            label: typeof s.label === 'string' && s.label.trim() ? s.label.trim() : undefined,
+          };
+        })
+      : [];
+    if (seq.length === 0) return undefined;
+    spec.sequence = seq;
+    if (Array.isArray(v.optionShapes) && v.optionShapes.length > 0) {
+      spec.optionShapes = v.optionShapes.slice(0, 4).map((oRaw, idx) => {
+        const o = oRaw as Record<string, unknown>;
+        const shape = String(o.shape || 'circle') as VisualShapeType;
+        return {
+          label: String(o.label || String.fromCharCode(65 + idx)),
+          shape: VALID_VISUAL_SHAPES.includes(shape) ? shape : 'circle',
+          color: typeof o.color === 'string' && o.color.trim() ? o.color.trim() : undefined,
+        };
+      });
+    }
+    return spec;
+  }
+
+  if (kind === 'shape_gallery') {
+    const items = Array.isArray(v.galleryItems)
+      ? v.galleryItems.slice(0, 6).map((gRaw, idx) => {
+          const g = gRaw as Record<string, unknown>;
+          const shape = String(g.shape || 'square') as VisualShapeType;
+          return {
+            label: String(g.label || `Hình ${idx + 1}`),
+            shape: VALID_VISUAL_SHAPES.includes(shape) ? shape : 'square',
+            color: typeof g.color === 'string' && g.color.trim() ? g.color.trim() : undefined,
+          };
+        })
+      : [];
+    if (items.length === 0) return undefined;
+    spec.galleryItems = items;
+    return spec;
+  }
+
+  if (kind === 'square_grid') {
+    spec.gridRows = Math.max(1, Math.min(5, Math.round(Number(v.gridRows) || 2)));
+    spec.gridCols = Math.max(1, Math.min(5, Math.round(Number(v.gridCols) || 2)));
+    spec.gridDiagonals = Boolean(v.gridDiagonals);
+    return spec;
+  }
+
+  if (kind === 'number_pyramid') {
+    const rows = Array.isArray(v.pyramidRows)
+      ? v.pyramidRows
+          .slice(0, 6)
+          .filter((r) => Array.isArray(r) && r.length > 0)
+          .map((r) => (r as unknown[]).slice(0, 6).map((cell) => String(cell ?? '')))
+      : [];
+    if (rows.length < 2) return undefined;
+    spec.pyramidRows = rows;
+    return spec;
+  }
+
+  if (kind === 'matching_columns') {
+    const leftItems = Array.isArray(v.leftItems) ? v.leftItems.map((x) => String(x || '').trim()).filter(Boolean) : [];
+    const rightItems = Array.isArray(v.rightItems) ? v.rightItems.map((x) => String(x || '').trim()).filter(Boolean) : [];
+    if (leftItems.length === 0 || rightItems.length === 0) return undefined;
+    spec.leftTitle = typeof v.leftTitle === 'string' && v.leftTitle.trim() ? v.leftTitle.trim() : 'Cột A';
+    spec.rightTitle = typeof v.rightTitle === 'string' && v.rightTitle.trim() ? v.rightTitle.trim() : 'Cột B';
+    spec.leftItems = leftItems;
+    spec.rightItems = rightItems;
+    return spec;
+  }
+
+  if (kind === 'handwriting_grid') {
+    spec.writingRows = Math.max(1, Math.min(6, Math.round(Number(v.writingRows) || 3)));
+    return spec;
+  }
+
+  if (kind === 'clock_face') {
+    spec.clockHour = Math.max(1, Math.min(12, Math.round(Number(v.clockHour) || 7)));
+    spec.clockMinute = Math.max(0, Math.min(59, Math.round(Number(v.clockMinute) || 0)));
+    return spec;
+  }
+
+  if (kind === 'custom_geometry') {
+    const shapes = Array.isArray(v.geometryShapes) ? v.geometryShapes : [];
+    if (shapes.length === 0) return undefined;
+    spec.geometryWidth = Math.max(180, Math.min(640, Number(v.geometryWidth) || 360));
+    spec.geometryHeight = Math.max(100, Math.min(400, Number(v.geometryHeight) || 200));
+    spec.geometryShapes = shapes.slice(0, 40) as QuestionVisualSpec['geometryShapes'];
+    return spec;
+  }
+
+  return undefined;
+}
+
 function normalizeSections(rawSections: unknown[]): ExamSection[] {
   let globalOrder = 1;
   return (rawSections || []).map((secRaw, secIdx) => {
@@ -264,6 +655,7 @@ function normalizeSections(rawSections: unknown[]): ExamSection[] {
             }
           : undefined,
         visualNote: q.visualNote ? String(q.visualNote) : undefined,
+        visualSpec: normalizeVisualSpec(q.visualSpec),
         points: typeof q.points === 'number' && !Number.isNaN(q.points) ? q.points : 1,
         cognitiveLevel: normalizedCog,
         topic: q.topic ? String(q.topic) : undefined,
@@ -315,8 +707,9 @@ QUY TẮC TUYỆT ĐỐI VỀ ĐỘ CHÍNH XÁC:
 2. ĐÂY LÀ CHẾ ĐỘ SAO CHÉP NGUYÊN BẢN (KHÔNG PHẢI SÁNG TẠO):
    - Giữ nguyên từng từ, từng câu hỏi, từng con số, phép tính và ký hiệu toán học (×, ÷, ², ³, °, phân số dạng a/b).
    - Giữ nguyên thứ tự câu hỏi, cách chia phần (Phần I, Phần II...), hướng dẫn làm bài và số điểm từng câu.
-   - Nếu có bảng biểu, trích xuất đầy đủ vào "tableData".
-   - Nếu có hình vẽ, sơ đồ, hình học, biểu đồ, mô tả cực kỳ rõ ràng vào "visualNote" (ghi rõ số đo, nhãn đỉnh A, B, C, nội dung hình).
+    - Nếu có bảng biểu, trích xuất đầy đủ vào "tableData".
+   - LỆNH VẼ HÌNH NHƯ MẪU (BẮT BUỘC): Bất kỳ câu nào trong PDF có hình vẽ, tranh đếm đồ vật/con vật (bút chì, quả táo, quả dứa, con ếch, chim, cá, hoa, bạn nhỏ...), nhận biết hình khối (khối lập phương, khối hộp chữ nhật, hình vuông, hình chữ nhật, hình tam giác, hình tròn), dãy hình theo quy luật có dấu ?, lưới đếm hình vuông/tam giác, tháp số cộng dồn, khung nối cột A – cột B, dòng kẻ ô ly 4x4 để viết câu Tiếng Việt, đồng hồ xem giờ hoặc hình học đo đạc:
+     * PHẢI mô tả ngắn gọn vào "visualNote" VÀ BẮT BUỘC điền đầy đủ cấu trúc "visualSpec" với đúng số lượng đồ vật, đúng hình dạng, đúng màu sắc, đúng số trong tháp số, đúng ô trống phép tính (equationBoxes), đúng nội dung cột nối A-B hoặc đúng số dòng ô ly như bản mẫu trong PDF để hệ thống vẽ lại hình sắc nét y như đề gốc!
    - Nếu đề gốc có sẵn đáp án, giữ nguyên đáp án gốc; nếu đề gốc chưa có đáp án, hãy tính toán/giải cẩn thận để điền gợi ý vào "correctAnswer" và "solution", đồng thời kiểm tra lại phép tính Toán và chính tả Tiếng Việt.
 3. ĐÁNH DẤU CÂU CHƯA CHẮC CHẮN: Nếu bất kỳ câu nào có chữ bị mờ, nét scan mất góc, hình ảnh phức tạp hoặc thiếu điểm số rõ ràng, BẮT BUỘC đặt "needsReview": true và giải thích cụ thể trong "reviewNote" để giáo viên kiểm tra.
 4. PHÂN TÍCH MA TRẬN: Xác định chính xác môn học, lớp (1-5), bộ sách giáo khoa (nếu nhận biết được, mặc định "Kết nối tri thức với cuộc sống" nếu không ghi rõ), học kỳ, thời gian làm bài, chủ đề kiến thức và mức độ nhận thức (nhan_biet, thong_hieu, van_dung) của từng câu.`;
@@ -478,7 +871,10 @@ export async function generateNewExamVariant(
         promptPreview: q.prompt.slice(0, 260),
         hasOptions: Boolean(q.options?.length),
         hasTable: Boolean(q.tableData),
-        hasVisual: Boolean(q.visualNote),
+        hasVisual: Boolean(q.visualNote || q.visualSpec),
+        visualKind: q.visualSpec?.kind,
+        visualNote: q.visualNote,
+        visualSpecSample: q.visualSpec,
       })),
     })),
   };
@@ -493,13 +889,17 @@ NGUYÊN TẮC BẮT BUỘC:
 1. ${params.keepStructure ? 'GIỮ NGUYÊN CẤU TRÚC đề mẫu: đúng số phần, đúng số lượng câu hỏi, đúng loại câu hỏi, đúng thang điểm từng câu và tổng điểm, đúng tỷ lệ mức độ nhận thức (Nhận biết / Thông hiểu / Vận dụng).' : 'Tối ưu cấu trúc rõ ràng, cân đối tổng điểm 10,0 điểm phù hợp chương trình học.'}
 2. THAY ĐỔI HOÀN TOÀN nội dung câu hỏi, ngữ liệu, số liệu và tình huống so với đề mẫu (tuyệt đối KHÔNG sao chép nguyên văn câu hỏi từ đề mẫu).
 3. ${priorVariantSummaries.length > 0 ? `Đây là ${examCode} trong bộ ${params.variantCount} mã đề. KHÔNG trùng lặp câu hỏi/số liệu với các mã đề đã tạo trước đó, nhưng PHẢI đảm bảo độ khó tương đương.` : 'Đảm bảo câu hỏi tự nhiên, trong sáng, gần gũi với học sinh tiểu học.'}
-4. CHÍNH XÁC TUYỆT ĐỐI:
-   - Môn Toán: Tự kiểm tra từng phép tính nhẩm, phép chia hết, đơn vị đo, kết quả cuối cùng phải khớp chính xác 100% với một trong 4 phương án A/B/C/D (nếu là trắc nghiệm) và lời giải từng bước phù hợp học sinh lớp ${params.grade}.
+4. LỆNH VẼ HÌNH TƯƠNG TỰ (RẤT QUAN TRỌNG):
+   - Với MỌI câu hỏi mà đề mẫu có "hasVisual: true" (hoặc câu hỏi mới có liên quan đến tranh đếm, nhận diện hình khối, quy luật hình, đếm số hình vuông, tháp số, nối cột A-B, tập viết ô ly Tiếng Việt, đồng hồ, hình học), BẮT BUỘC phải vẽ hình tương tự bằng cách điền đầy đủ "visualSpec" (và mô tả ngắn trong "visualNote")!
+   - Thay đổi đồ vật/con vật/số lượng/quy luật/màu sắc/số trong tháp số/nội dung cột nối sao cho MỚI HOÀN TOÀN so với đề mẫu nhưng cùng dạng bài và độ khó (ví dụ: bút chì -> quả táo/ngôi sao/bông hoa; ếch -> vịt/cá/bướm; đổi số lượng đếm; đổi quy luật dãy hình; đổi số hàng đáy tháp số; đổi nội dung nối cột A-B theo bài đọc mới; giữ khung ô ly 4x4 cho bài sắp xếp viết câu Tiếng Việt).
+   - Hình vẽ trong "visualSpec" PHẢI KHỚP 100% với đề bài, các phương án A/B/C và "correctAnswer" (ví dụ: hình vẽ 5 quả táo và 4 quả táo thì phép tính đáp án phải là 5 + 4 = 9).
+5. CHÍNH XÁC TUYỆT ĐỐI:
+   - Môn Toán: Tự kiểm tra từng phép tính nhẩm, phép chia hết, đơn vị đo, kết quả cuối cùng phải khớp chính xác 100% với một trong các phương án A/B/C/D (nếu là trắc nghiệm) và lời giải từng bước phù hợp học sinh lớp ${params.grade}.
    - Môn Tiếng Việt: Kiểm tra kỹ chính tả, ngữ pháp, dấu câu, ngữ liệu phù hợp độ tuổi lớp ${params.grade}, đáp án rõ ràng.
    - KHÔNG tạo kiến thức vượt quá chương trình Lớp ${params.grade} - ${params.semester} - Bộ sách ${params.textbookSet}.
-5. ${params.includeAnswers ? 'Cung cấp đầy đủ correctAnswer, acceptableAnswers (nếu điền khuyết/trả lời ngắn) và solution chi tiết cho mọi câu.' : 'Vẫn điền correctAnswer ngắn gọn để hệ thống hỗ trợ kiểm tra nội bộ và ghi chú trong solution.'}
-6. ${params.includeGradingGuide ? 'Cung cấp hướng dẫn chấm và phân bổ điểm cụ thể (gradingGuide) cho từng câu.' : 'Ghi ngắn gọn thang điểm trong gradingGuide.'}
-7. Nếu có câu hỏi nào liên quan hình vẽ/sơ đồ hoặc cần giáo viên rà soát lại ngữ liệu, đánh dấu needsReview: true và ghi chú vào reviewNote.`;
+6. ${params.includeAnswers ? 'Cung cấp đầy đủ correctAnswer, acceptableAnswers (nếu điền khuyết/trả lời ngắn) và solution chi tiết cho mọi câu.' : 'Vẫn điền correctAnswer ngắn gọn để hệ thống hỗ trợ kiểm tra nội bộ và ghi chú trong solution.'}
+7. ${params.includeGradingGuide ? 'Cung cấp hướng dẫn chấm và phân bổ điểm cụ thể (gradingGuide) cho từng câu.' : 'Ghi ngắn gọn thang điểm trong gradingGuide.'}
+8. Chỉ đánh dấu needsReview: true nếu thực sự có điểm cần giáo viên kiểm tra thêm (với câu đã có visualSpec vẽ rõ ràng và tính toán chính xác, đặt needsReview: false).`;
 
   const userPrompt = `Hãy biên soạn ${examCode} mới với các thông số sau:
 - Trường: ${params.schoolName}
@@ -627,6 +1027,7 @@ export async function generateAnswerKeyForExam(exam: ExamDocument): Promise<Exam
       options: q.options,
       tableData: q.tableData,
       visualNote: q.visualNote,
+      visualSpec: q.visualSpec,
       points: q.points,
     }))
   );

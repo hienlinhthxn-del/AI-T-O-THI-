@@ -11,6 +11,7 @@ import {
   generateAnswerKeyForExam,
   generateNewExamVariant,
 } from './server/gemini.ts';
+import { createTeacherSampleWorksheets } from './server/sampleWorksheets.ts';
 import {
   computeMatrixFromExam,
   createSampleMathGrade4Exam,
@@ -282,6 +283,7 @@ async function startServer() {
             options: q.options,
             tableData: q.tableData,
             visualNote: q.visualNote,
+            visualSpec: q.visualSpec,
             points: q.points,
           })),
         })),
@@ -531,6 +533,20 @@ async function startServer() {
     store.exams.unshift(sample);
     saveStore(store);
     return res.status(201).json({ exam: sample });
+  });
+
+  app.post('/api/exams/seed-sample-pack', requireTeacherAuth, (_req, res) => {
+    const store = readStore();
+    const pack = createTeacherSampleWorksheets();
+    // Avoid duplicating exact sample titles already imported
+    const existingTitles = new Set(store.exams.map((e) => e.title));
+    const fresh = pack.filter((e) => !existingTitles.has(e.title));
+    const toReturn = fresh.length > 0 ? fresh : pack;
+    if (fresh.length > 0) {
+      store.exams.unshift(...fresh);
+      saveStore(store);
+    }
+    return res.status(201).json({ exams: toReturn, addedCount: fresh.length });
   });
 
   app.put('/api/exams/:id', requireTeacherAuth, (req, res) => {

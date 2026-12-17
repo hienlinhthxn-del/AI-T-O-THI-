@@ -7,7 +7,8 @@ import type {
 } from '../src/types.ts';
 import { computeMatrixFromExam, generateId } from './store.ts';
 
-const MODEL_NAME = 'gemini-4-hydrogen';
+const PRIMARY_MODEL = 'gemini-4-hydrogen';
+const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 
 function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -22,30 +23,65 @@ function getAiClient(): GoogleGenAI {
   });
 }
 
-async function callWithRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
-  let lastError: unknown;
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+let primaryCooldownUntil = 0;
+
+function isRateLimitError(err: unknown): boolean {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return (
+    msg.includes('429') ||
+    msg.includes('rate limit') ||
+    msg.includes('resource_exhausted') ||
+    msg.includes('quota')
+  );
+}
+
+function isTransientHighDemandError(err: unknown): boolean {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return (
+    msg.includes('503') ||
+    msg.includes('502') ||
+    msg.includes('504') ||
+    msg.includes('unavailable') ||
+    msg.includes('high demand') ||
+    msg.includes('overloaded') ||
+    msg.includes('deadline') ||
+    msg.includes('timeout')
+  );
+}
+
+async function runInteractionWithFallback<T>(
+  runner: (model: string, generationConfig?: { thinking_level?: 'low' | 'medium' }) => Promise<T>
+): Promise<T> {
+  // Attempt 1: Primary model (skip temporarily if it recently hit daily 429 rate limit)
+  if (Date.now() >= primaryCooldownUntil) {
     try {
-      return await fn();
+      return await runner(PRIMARY_MODEL, { thinking_level: 'low' });
     } catch (err) {
-      lastError = err;
-      const msg = err instanceof Error ? err.message : String(err);
-      // Do not retry auth or bad request errors
-      if (
-        msg.includes('400') ||
-        msg.includes('401') ||
-        msg.includes('403') ||
-        msg.includes('API_KEY_INVALID') ||
-        msg.includes('PERMISSION_DENIED')
-      ) {
+      if (isRateLimitError(err)) {
+        primaryCooldownUntil = Date.now() + 10 * 60 * 1000;
+        console.warn(
+          `[gemini] Primary model ${PRIMARY_MODEL} hit rate limit (429), switching to ${FALLBACK_MODEL} for 10m...`
+        );
+      } else if (isTransientHighDemandError(err)) {
+        console.warn(
+          `[gemini] Primary model ${PRIMARY_MODEL} busy (503/timeout), retrying with fallback ${FALLBACK_MODEL}...`
+        );
+      } else {
         throw err;
-      }
-      if (attempt < maxRetries) {
-        await new Promise((r) => setTimeout(r, 800 * Math.pow(2, attempt)));
       }
     }
   }
-  throw lastError;
+
+  // Attempt 2: Fast fallback model (gemini-3.5-flash-lite, default minimal thinking)
+  try {
+    return await runner(FALLBACK_MODEL, undefined);
+  } catch (err) {
+    if (!isTransientHighDemandError(err)) {
+      throw err;
+    }
+    await new Promise((r) => setTimeout(r, 1200));
+    return await runner(FALLBACK_MODEL, undefined);
+  }
 }
 
 function formatGeminiError(err: unknown): string {
@@ -54,7 +90,10 @@ function formatGeminiError(err: unknown): string {
     return 'API Key Gemini không hợp lệ hoặc chưa được cấp quyền. Vui lòng kiểm tra trong phần Settings > Secrets.';
   }
   if (raw.includes('RESOURCE_EXHAUSTED') || raw.includes('429')) {
-    return 'Hệ thống AI đang tạm hết hạn mức lượt gọi. Vui lòng thử lại sau ít phút hoặc nâng cấp API key trong Settings > Secrets.';
+    return 'Hệ thống AI đang tạm hết hạn mức lượt gọi. Vui lòng thử lại sau ít phút hoặc kiểm tra API key trong Settings > Secrets.';
+  }
+  if (isTransientHighDemandError(err)) {
+    return 'Máy chủ AI Gemini hiện đang có lưu lượng truy cập cao tạm thời (lỗi 503). Thầy cô vui lòng đợi vài giây rồi thử bấm lại.';
   }
   return raw || 'Không thể kết nối tới dịch vụ AI. Vui lòng thử lại.';
 }
@@ -283,9 +322,9 @@ QUY TẮC TUYỆT ĐỐI VỀ ĐỘ CHÍNH XÁC:
 4. PHÂN TÍCH MA TRẬN: Xác định chính xác môn học, lớp (1-5), bộ sách giáo khoa (nếu nhận biết được, mặc định "Kết nối tri thức với cuộc sống" nếu không ghi rõ), học kỳ, thời gian làm bài, chủ đề kiến thức và mức độ nhận thức (nhan_biet, thong_hieu, van_dung) của từng câu.`;
 
   try {
-    const interaction = await callWithRetry(() =>
+    const interaction = await runInteractionWithFallback((model, generationConfig) =>
       ai.interactions.create({
-        model: MODEL_NAME,
+        model,
         system_instruction: systemInstruction,
         input: [
           {
@@ -298,6 +337,7 @@ QUY TẮC TUYỆT ĐỐI VỀ ĐỘ CHÍNH XÁC:
             text: `Hãy đọc và trích xuất nguyên văn đề kiểm tra từ tài liệu "${fileName}" theo đúng cấu trúc JSON yêu cầu. Tuyệt đối không thay đổi đề gốc và không bịa đặt nếu không đọc được.`,
           },
         ],
+        ...(generationConfig ? { generation_config: generationConfig } : {}),
         response_format: {
           type: 'text',
           mime_type: 'application/json',
@@ -481,11 +521,12 @@ ${
 }`;
 
   try {
-    const interaction = await callWithRetry(() =>
+    const interaction = await runInteractionWithFallback((model, generationConfig) =>
       ai.interactions.create({
-        model: MODEL_NAME,
+        model,
         system_instruction: systemInstruction,
         input: userPrompt,
+        ...(generationConfig ? { generation_config: generationConfig } : {}),
         response_format: {
           type: 'text',
           mime_type: 'application/json',
@@ -598,11 +639,12 @@ YÊU CẦU:
 - Ghi biểu điểm chi tiết (gradingGuide) cộng lại khớp chính xác với số điểm (points) của từng câu.`;
 
   try {
-    const interaction = await callWithRetry(() =>
+    const interaction = await runInteractionWithFallback((model, generationConfig) =>
       ai.interactions.create({
-        model: MODEL_NAME,
+        model,
         system_instruction: systemInstruction,
         input: `Hãy tạo và kiểm chứng đáp án + hướng dẫn chấm cho toàn bộ các câu hỏi sau của đề "${exam.title}":\n${JSON.stringify(flatQuestions, null, 2)}`,
+        ...(generationConfig ? { generation_config: generationConfig } : {}),
         response_format: {
           type: 'text',
           mime_type: 'application/json',
@@ -688,9 +730,9 @@ Hãy đối chiếu bài làm của học sinh với đáp án và biểu điể
 - Nhận xét bằng tiếng Việt thân thiện, khích lệ, giúp học sinh hiểu mình đúng ở đâu và cần sửa gì.`;
 
   try {
-    const interaction = await callWithRetry(() =>
+    const interaction = await runInteractionWithFallback((model, generationConfig) =>
       ai.interactions.create({
-        model: MODEL_NAME,
+        model,
         system_instruction: systemInstruction,
         input: `Đề bài (${question.points} điểm): ${question.prompt}
 Đáp án chuẩn: ${question.correctAnswer}
@@ -699,6 +741,7 @@ Hướng dẫn chấm: ${question.gradingGuide || 'Chấm theo mức độ đún
 
 BÀI LÀM CỦA HỌC SINH:
 ${studentAnswer || '(Học sinh chưa làm câu này)'}`,
+        ...(generationConfig ? { generation_config: generationConfig } : {}),
         response_format: {
           type: 'text',
           mime_type: 'application/json',

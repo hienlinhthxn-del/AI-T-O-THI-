@@ -54,6 +54,9 @@ export function RecreatePdfView({
     setAnalyzing(true);
     try {
       const res = await api.analyzePdf(file);
+      if (!res || !res.record) {
+        throw new Error('Không nhận được kết quả phân tích từ máy chủ. Vui lòng thử lại.');
+      }
       setActiveRecord(res.record);
       if (res.record.parsedExam) {
         setDraftExam(JSON.parse(JSON.stringify(res.record.parsedExam)));

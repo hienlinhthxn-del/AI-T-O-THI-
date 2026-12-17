@@ -31,14 +31,25 @@ async function apiFetch<T>(url: string, options: RequestInit = {}, isPublic = fa
 
   const res = await fetch(url, { ...options, headers });
   const contentType = res.headers.get('content-type') || '';
-  const data = contentType.includes('application/json') ? await res.json() : null;
+  const isJson = contentType.includes('application/json');
+  const data = isJson ? await res.json().catch(() => null) : null;
 
   if (!res.ok) {
-    const errMsg = (data && typeof data.error === 'string' && data.error) || `Lỗi máy chủ (${res.status})`;
+    const errMsg =
+      (data && typeof data.error === 'string' && data.error) ||
+      (res.status === 504 || res.status === 502
+        ? 'Yêu cầu xử lý quá thời gian chờ của máy chủ. Vui lòng thử lại hoặc dùng file PDF dung lượng nhỏ hơn.'
+        : `Lỗi máy chủ (${res.status}). Vui lòng thử lại.`);
     const error = new Error(errMsg) as Error & { status?: number; payload?: unknown };
     error.status = res.status;
     error.payload = data;
     throw error;
+  }
+
+  if (!isJson || data === null) {
+    throw new Error(
+      'Máy chủ vừa khởi động lại hoặc phản hồi không đúng định dạng. Thầy cô vui lòng tải lại trang (F5) rồi thử lại.'
+    );
   }
 
   return data as T;
